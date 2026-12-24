@@ -91,5 +91,36 @@
         "icon": "fa-fire-burner"
       }
     ]
+  },
+  {
+    "id": "card-christmas-2026",
+    "templateId": "standalone",
+    "name": "冬夜流光 · 聖誕獨立典藏卡 (Christmas 2026)",
+    "category": "standalone",
+    "isStandalone": true,
+    "standaloneUrl": "christmas/",
+    "updatedAt": "2026-12-24",
+    "title": "Merry Christmas 2026 · Eternal Luminance",
+    "recipient": "Dear Friends, Partners & Loved Ones,",
+    "paragraphs": [
+      "Where the dark gold of night meets the dawn of 2026, may your path be illuminated by eternal light.",
+      "Wishing you a Christmas of profound warmth and luxury, and a New Year of boundless brilliance."
+    ],
+    "sender": "CardForge Studio · Season's Greetings 2026",
+    "shareCaption": "Merry Christmas 2026! Open your exclusive Eternal Luminance card: https://card.foxlink.co.in/christmas/",
+    "coverImage": "christmas/christmas_hero.webp",
+    "media": {
+      "bgMode": "standalone-microsite",
+      "photos": [
+        "christmas/christmas_hero.webp"
+      ]
+    },
+    "cta": [
+      {
+        "label": "開啟聖誕典藏微站",
+        "url": "christmas/",
+        "icon": "fa-snowflake"
+      }
+    ]
   }
 ]

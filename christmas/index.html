@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Merry Christmas 2026 · Eternal Luminance | CardForge</title>
+
+    <!-- Open Graph / WhatsApp / LINE / Facebook / iMessage Hero Preview -->
+    <meta property="og:site_name" content="CardForge Festive Greetings">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Merry Christmas 2026 · Eternal Luminance">
+    <meta property="og:description" content="A Glimmer of Timeless Grace for the Year 2026. 祝您聖誕節享有深遠的溫馨與奢華，新年擁抱無盡的輝煌。">
+    <meta property="og:image" content="https://card.foxlink.co.in/christmas/christmas_hero.webp">
+    <meta property="og:image:secure_url" content="https://card.foxlink.co.in/christmas/christmas_hero.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Merry Christmas 2026 · Eternal Luminance">
+    <meta name="twitter:description" content="Wishing you a Christmas of profound warmth and a New Year of boundless brilliance.">
+    <meta name="twitter:image" content="https://card.foxlink.co.in/christmas/christmas_hero.webp">
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 複用本專案既有 WebGL 背景引擎 (obsidian-silk: silk-smoke shader, Dave Hoskins mobile-safe hash) -->
+    <script src="../core/BackdropShader.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Cinzel', 'Noto Serif TC', serif;
+            background-color: #050408;
+            color: #f8fafc;
+            user-select: none;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        .font-sans-body {
+            font-family: 'Jost', 'Noto Serif TC', sans-serif;
+        }
+
+        .font-quote-en {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-quote-zh {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .christmas-gold-title {
+            background: linear-gradient(135deg, #fef9c3 0%, #e6ca92 38%, #c9a96e 72%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 12px rgba(201, 169, 110, 0.35));
+        }
+
+        /* 🔥 Fire Shimmer Keyframes (複用專案模板動效) */
+        @keyframes fireShimmer {
+            0% {
+                opacity: 0;
+                filter: brightness(3.2) drop-shadow(0 0 28px #c9a96e) drop-shadow(0 0 10px #fef08a);
+                transform: scale(0.92) translateY(18px);
+            }
+            35% {
+                opacity: 0.85;
+                filter: brightness(2.1) drop-shadow(0 0 18px #c9a96e);
+            }
+            65% {
+                opacity: 1;
+                filter: brightness(1.4) drop-shadow(0 0 10px #e6ca92);
+                transform: scale(1.02) translateY(-2px);
+            }
+            100% {
+                opacity: 1;
+                filter: brightness(1.0) drop-shadow(0 0 8px rgba(201, 169, 110, 0.35));
+                transform: scale(1.0) translateY(0);
+            }
+        }
+        .fx-fire-shimmer {
+            animation: fireShimmer 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* 🀄 3D Domino Flip In/Out */
+        @keyframes dominoIn {
+            0% { opacity: 0; transform: perspective(800px) rotateX(-70deg) translateY(18px); filter: blur(4px); }
+            100% { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0); filter: blur(0); }
+        }
+        @keyframes dominoOut {
+            0% { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: perspective(800px) rotateX(60deg) translateY(-18px); filter: blur(4px); }
+        }
+
+        /* ✨ Star Focus Zoom In / Soft Dissolve Out */
+        @keyframes zoomGlowIn {
+            0% { opacity: 0; transform: scale(0.86); filter: blur(8px) brightness(2.0); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+        }
+        @keyframes fadeOutDown {
+            0% { opacity: 1; transform: translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+        }
+
+        /* 📜 Smooth Slide Float In / Fly Up Out */
+        @keyframes floatUpIn {
+            0% { opacity: 0; transform: translateY(24px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes blurFlyOut {
+            0% { opacity: 1; transform: scale(1); filter: blur(0); }
+            100% { opacity: 0; transform: scale(1.06); filter: blur(8px); }
+        }
+
+        /* 💫 Subtle Rotate & Soft Expand In / Shrink Out */
+        @keyframes rotateFadeIn {
+            0% { opacity: 0; transform: rotate(-1.5deg) scale(0.93); filter: blur(5px); }
+            100% { opacity: 1; transform: rotate(0deg) scale(1); filter: blur(0); }
+        }
+        @keyframes shrinkFadeOut {
+            0% { opacity: 1; transform: scale(1); filter: blur(0); }
+            100% { opacity: 0; transform: scale(0.92); filter: blur(6px); }
+        }
+
+        .anim-domino-in { animation: dominoIn 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
+        .anim-domino-out { animation: dominoOut 0.7s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
+
+        .anim-zoom-in { animation: zoomGlowIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-zoom-out { animation: fadeOutDown 0.7s ease-in forwards; }
+
+        .anim-float-in { animation: floatUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .anim-float-out { animation: blurFlyOut 0.7s ease-in forwards; }
+
+        .anim-rotate-in { animation: rotateFadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .anim-rotate-out { animation: shrinkFadeOut 0.7s ease-in forwards; }
+
+        .ken-burns {
+            animation: kenburns 11s infinite alternate ease-in-out;
+        }
+        @keyframes kenburns {
+            0% { transform: scale(1.0); }
+            100% { transform: scale(1.09); }
+        }
+
+        .photo-layer {
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .pulse-gold-btn {
+            box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.7);
+            animation: pulse-ring 2.1s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.7); }
+            70% { transform: scale(1.01); box-shadow: 0 0 0 18px rgba(201, 169, 110, 0); }
+            100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(201, 169, 110, 0); }
+        }
+
+        .brand-pill {
+            background: rgba(9, 9, 11, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 169, 110, 0.38);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 16px rgba(201, 169, 110, 0.14);
+        }
+
+        .pure-floating-text {
+            text-shadow:
+                0 2px 5px rgba(0, 0, 0, 0.96),
+                0 4px 16px rgba(0, 0, 0, 0.9),
+                0 0 26px rgba(201, 169, 110, 0.38);
+        }
+
+        .top-ctrl-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            background: rgba(9, 9, 11, 0.62);
+            border: 1px solid rgba(201, 169, 110, 0.35);
+            backdrop-filter: blur(10px);
+            color: #e6ca92;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .top-ctrl-btn:hover {
+            background: rgba(201, 169, 110, 0.2);
+            border-color: rgba(230, 202, 146, 0.75);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center bg-black">
+
+    <!-- Responsive Phone Frame (遵守 AGENTS.md: overflow-hidden + contain: paint) -->
+    <div
+        class="relative w-full max-w-[420px] h-full sm:h-[94vh] sm:max-h-[880px] sm:rounded-3xl overflow-hidden shadow-2xl border-0 sm:border border-[#c9a96e]/30 bg-[#09090b] flex flex-col justify-between"
+        style="contain: paint;"
+    >
+
+        <!-- ================= LAYER 0: PHOTO CAROUSEL + OBSIDIAN-SILK SHADER (z-0) ================= -->
+        <div class="absolute inset-0 w-full h-full z-0 overflow-hidden">
+            <!-- 專案既有模板背景：WebGL silk-smoke 絲綢金煙 Shader -->
+            <canvas id="silk-shader-canvas" class="absolute inset-0 w-full h-full opacity-90"></canvas>
+
+            <!-- 5 張聖誕寫實大片 Ken Burns 輪播 -->
+            <div id="photo-container" class="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000">
+                <img id="bg-img-0" src="christmas_hero.webp" alt="Christmas Hero" class="photo-layer ken-burns absolute inset-0 w-full h-full object-cover opacity-100" style="filter: brightness(0.68) contrast(1.06) saturate(1.08);" />
+                <img id="bg-img-1" src="christmas_snowy_cabin.webp" alt="Snowy Cabin" class="photo-layer ken-burns absolute inset-0 w-full h-full object-cover opacity-0" style="filter: brightness(0.68) contrast(1.06) saturate(1.08);" />
+            </div>
+
+            <!-- 暗金氛圍漸層遮罩 -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050408]/95 via-black/25 to-[#050408]/82 pointer-events-none"></div>
+        </div>
+
+        <!-- ================= LAYER 1: SNOWFALL & RISING STARDUST CANVAS (z-10) ================= -->
+        <canvas id="snow-stardust-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10 opacity-0 transition-opacity duration-1000"></canvas>
+
+        <!-- ================= TOP FLOATING CONTROLS (靜音 / 下一張風景) ================= -->
+        <div id="top-controls" class="absolute top-4 right-4 z-30 flex items-center gap-2 opacity-0 transition-opacity duration-700 pointer-events-auto">
+            <button id="mute-btn" type="button" onclick="toggleAudioMute()" class="top-ctrl-btn" title="切換靜音" aria-label="Toggle Sound">
+                <i id="mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+            <button id="next-photo-btn" type="button" onclick="advanceSlideManually()" class="top-ctrl-btn" title="切換下一張風景" aria-label="Next Scene">
+                <i class="fa-solid fa-forward-step text-xs"></i>
+            </button>
+        </div>
+
+        <!-- ================= LAYER 2: TOP POSTER TITLE (z-20) ================= -->
+        <div id="poster-content" class="relative z-20 px-6 pt-10 sm:pt-11 flex flex-col items-center text-center opacity-0 transition-opacity duration-1000 pointer-events-none">
+            <span class="text-[#e6ca92] text-[10px] sm:text-[11px] tracking-[0.28em] uppercase font-semibold mb-1.5 fx-fire-shimmer">
+                Merry Christmas 2026
+            </span>
+            <h1 class="text-2xl sm:text-[26px] font-bold christmas-gold-title tracking-wider fx-fire-shimmer" style="animation-delay: 0.2s;">
+                Eternal Luminance
+            </h1>
+            <p class="text-[11px] sm:text-xs text-zinc-200/90 mt-2 font-sans-body leading-relaxed fx-fire-shimmer max-w-[300px]" style="animation-delay: 0.4s; text-shadow: 0 2px 6px rgba(0,0,0,0.9);">
+                A Glimmer of Timeless Grace for the Year 2026
+            </p>
+            <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#c9a96e]/70 to-transparent mt-3 fx-fire-shimmer" style="animation-delay: 0.55s;"></div>
+        </div>
+
+        <!-- ================= LAYER 3: DYNAMIC BILINGUAL QUOTES (z-20 CENTER, PURE FLOATING) ================= -->
+        <div class="absolute inset-0 z-20 flex items-center justify-center px-7 pointer-events-none">
+            <div
+                id="dynamic-quote-box"
+                class="w-full text-center flex flex-col items-center opacity-0 pure-floating-text"
+            >
+                <span id="quote-headline" class="text-[10px] sm:text-xs font-semibold text-[#e6ca92] tracking-[0.25em] uppercase mb-2.5 font-sans-body"></span>
+                <p id="quote-en" class="text-[17px] sm:text-[19px] text-white font-quote-en italic leading-snug max-w-[330px]"></p>
+                <p id="quote-zh" class="text-[12.5px] sm:text-[13.5px] text-amber-100/90 font-quote-zh leading-relaxed mt-3 max-w-[310px] tracking-wide"></p>
+            </div>
+        </div>
+
+        <!-- ================= LAYER 4: BOTTOM BRAND PILL & CLOSING WISH (z-20) ================= -->
+        <div id="footer-brand" class="relative z-20 px-5 pb-9 flex flex-col items-center text-center opacity-0 transition-opacity duration-1000 pointer-events-none gap-2.5">
+            <p class="text-[11px] text-zinc-200/85 font-quote-zh tracking-wider max-w-[300px]" style="text-shadow: 0 2px 8px rgba(0,0,0,0.95);">
+                祝您聖誕享有深遠的溫馨與奢華，新年擁抱無盡的輝煌。
+            </p>
+            <div class="brand-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full fx-fire-shimmer" style="animation-delay: 0.6s;">
+                <i class="fa-solid fa-snowflake text-[#e6ca92] text-xs"></i>
+                <div class="h-3 w-[1px] bg-[#c9a96e]/40"></div>
+                <span class="text-[10px] text-[#e6ca92] font-sans-body font-medium tracking-[0.18em] uppercase">
+                    Season's Greetings · 2026
+                </span>
+            </div>
+        </div>
+
+        <!-- ================= LAYER 5: WELCOME GATE WITH PRELOAD GUARD (z-40) ================= -->
+        <div id="welcome-gate" class="absolute inset-0 z-40 flex flex-col items-center justify-center p-6 bg-[#050408]/68 backdrop-blur-sm transition-opacity duration-700">
+            <div class="flex flex-col items-center text-center space-y-4">
+                <i class="fa-solid fa-star text-[#e6ca92] text-sm drop-shadow-[0_0_12px_rgba(230,202,146,0.8)]"></i>
+                <span class="text-[#e6ca92] text-[11px] tracking-[0.28em] uppercase font-semibold font-sans-body">Merry Christmas 2026</span>
+                <h2 class="text-3xl font-bold christmas-gold-title tracking-wider">Eternal Luminance</h2>
+                <p class="text-xs text-zinc-300/80 font-quote-zh tracking-widest max-w-[260px]">
+                    黑金流光 · 冬夜星塵 · 聖誕獨立典藏卡
+                </p>
+                <div class="pt-5 flex flex-col items-center">
+                    <button
+                        id="play-button"
+                        type="button"
+                        onclick="startCinematicExperience()"
+                        disabled
+                        class="rounded-full flex items-center justify-center bg-zinc-800 text-zinc-400 shadow-2xl cursor-wait opacity-85 transition-all duration-300 group"
+                        title="Loading Experience..."
+                        style="width: 74px; height: 74px;"
+                    >
+                        <i id="play-button-icon" class="fa-solid fa-circle-notch fa-spin text-2xl"></i>
+                    </button>
+                    <span id="preload-status-text" class="text-[10px] text-[#e6ca92]/80 font-mono tracking-[0.2em] pt-3.5 uppercase">
+                        Loading Assets (0%)...
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Audio Element (專屬聖誕純音樂) -->
+        <audio id="bg-audio" loop preload="auto">
+            <source src="Beneath_the_Gilded_Bough.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 初始化專案既有 obsidian-silk WebGL 背景 (silk-smoke)
+        // ============================================================
+        if (window.BackdropShader && typeof window.BackdropShader.init === 'function') {
+            try {
+                window.BackdropShader.init('silk-shader-canvas', 'silk-smoke', { opacity: 0.92, speed: 0.85 });
+            } catch (e) {
+                console.warn('BackdropShader init skipped:', e);
+            }
+        }
+
+        const audio = document.getElementById('bg-audio');
+        const welcomeGate = document.getElementById('welcome-gate');
+        const playButton = document.getElementById('play-button');
+        const playButtonIcon = document.getElementById('play-button-icon');
+        const preloadStatusText = document.getElementById('preload-status-text');
+        const photoContainer = document.getElementById('photo-container');
+        const snowCanvas = document.getElementById('snow-stardust-canvas');
+        const posterContent = document.getElementById('poster-content');
+        const footerBrand = document.getElementById('footer-brand');
+        const topControls = document.getElementById('top-controls');
+        const muteIcon = document.getElementById('mute-icon');
+        const quoteBox = document.getElementById('dynamic-quote-box');
+        const quoteHeadline = document.getElementById('quote-headline');
+        const quoteEn = document.getElementById('quote-en');
+        const quoteZh = document.getElementById('quote-zh');
+
+        const img0 = document.getElementById('bg-img-0');
+        const img1 = document.getElementById('bg-img-1');
+
+        let isStarted = false;
+        let isPreloadReady = false;
+        let isMuted = false;
+        let currentPhotoIdx = 0;
+        let activeLayer = 0;
+        let currentQuoteIdx = 0;
+
+        // 5 張專屬聖誕寫實視覺大片 (同源相對路徑收斂)
+        const photoList = [
+            'christmas_hero.webp',
+            'christmas_snowy_cabin.webp',
+            'christmas_ornaments_macro.webp',
+            'christmas_dinner_table.webp',
+            'christmas_gifts_fireplace.webp'
+        ];
+
+        // 6 組雙語聖誕金句 (由 teallm / qwen3.5-9b 原創生成)
+        const dynamicQuotes = [
+            {
+                headline: 'Golden Horizons',
+                en: 'Where the dark gold of night meets the dawn of 2026, may your path be illuminated by eternal light.',
+                zh: '當夜幕的深金與 2026 的晨曦交匯，願您的前路恆被永恆之光點亮。',
+                inFx: 'anim-domino-in',
+                outFx: 'anim-domino-out'
+            },
+            {
+                headline: 'Silent Opulence',
+                en: 'In the quiet luxury of the season, may every wish be woven into the fabric of your destiny.',
+                zh: '在節慶的靜謐華貴中，願每份願望皆織入您命運的錦繡。',
+                inFx: 'anim-zoom-in',
+                outFx: 'anim-zoom-out'
+            },
+            {
+                headline: 'Timeless Radiance',
+                en: 'Let the brilliance of this year shine brighter than the stars, reflecting a future of pure gold.',
+                zh: '願此年輝煌勝過繁星，映照出一個純金般的未來。',
+                inFx: 'anim-float-in',
+                outFx: 'anim-float-out'
+            },
+            {
+                headline: 'Velvet Dreams',
+                en: 'May the velvet darkness of winter cradle your dreams in a nest of shimmering prosperity.',
+                zh: '願冬夜的絨黑溫柔擁抱您的夢想，置於閃耀繁榮的巢穴之中。',
+                inFx: 'anim-rotate-in',
+                outFx: 'anim-rotate-out'
+            },
+            {
+                headline: 'Noble Serenity',
+                en: 'As the clock strikes 2026, may peace settle like fine dust on the altar of your home.',
+                zh: '當鐘聲敲響 2026，願寧靜如細金般落於您溫暖的家園。',
+                inFx: 'anim-domino-in',
+                outFx: 'anim-domino-out'
+            },
+            {
+                headline: 'Endless Elegance',
+                en: 'May the spirit of the season weave a tapestry of grace that outlasts the fleeting glow of candles.',
+                zh: '願節慶精神編織出一幅超越短暫燭光的優雅錦繡。',
+                inFx: 'anim-zoom-in',
+                outFx: 'anim-zoom-out'
+            }
+        ];
+
+        // ============================================================
+        // 2. 智慧資源預載守衛 (Asset Preload Guard + rAF 3.5s 熔斷)
+        // ============================================================
+        function initAssetPreload() {
+            const totalAssets = photoList.length;
+            let loaded = 0;
+            const preloadStart = performance.now();
+
+            function onOneDone() {
+                loaded++;
+                const pct = Math.min(100, Math.round((loaded / totalAssets) * 100));
+                preloadStatusText.textContent = `Loading Assets (${pct}%)...`;
+                if (loaded >= totalAssets && !isPreloadReady) {
+                    markReadyToPlay();
+                }
+            }
+
+            photoList.forEach(src => {
+                const img = new Image();
+                img.onload = onOneDone;
+                img.onerror = onOneDone;
+                img.src = src;
+            });
+
+            function watchPreloadTimeout(now) {
+                if (isPreloadReady) return;
+                if (now - preloadStart >= 3500) {
+                    markReadyToPlay();
+                    return;
+                }
+                requestAnimationFrame(watchPreloadTimeout);
+            }
+            requestAnimationFrame(watchPreloadTimeout);
+        }
+
+        function markReadyToPlay() {
+            if (isPreloadReady) return;
+            isPreloadReady = true;
+            playButton.disabled = false;
+            playButton.classList.remove('bg-zinc-800', 'text-zinc-400', 'cursor-wait', 'opacity-85');
+            playButton.classList.add('bg-gradient-to-tr', 'from-[#b4833e]', 'via-[#e6ca92]', 'to-[#fef3c7]', 'text-zinc-950', 'pulse-gold-btn', 'cursor-pointer');
+            playButtonIcon.className = 'fa-solid fa-play text-2xl pl-1 group-hover:scale-110 transition-transform';
+            preloadStatusText.textContent = 'TAP TO UNWRAP';
+        }
+
+        initAssetPreload();
+
+        // ============================================================
+        // 3. 單一 rAF 電影時序引擎 (零 timer 洩漏、背景分頁自動省電)
+        // ============================================================
+        let experienceStartMs = 0;
+        let lastSlideMs = 0;
+        let photosRevealed = false;
+        let audioFadeActive = false;
+        let quotePhase = 'waiting'; // 'waiting' | 'in' | 'out' | 'gap'
+        let quotePhaseStartMs = 0;
+
+        function startCinematicExperience() {
+            if (!isPreloadReady || isStarted) return;
+            isStarted = true;
+            experienceStartMs = performance.now();
+            lastSlideMs = experienceStartMs;
+            quotePhaseStartMs = experienceStartMs;
+
+            welcomeGate.addEventListener('transitionend', () => {
+                welcomeGate.style.display = 'none';
+            }, { once: true });
+            welcomeGate.style.opacity = '0';
+
+            posterContent.style.opacity = '1';
+            footerBrand.style.opacity = '1';
+            topControls.style.opacity = '1';
+            snowCanvas.style.opacity = '1';
+            initSnowAndStardust();
+
+            // User-Gesture 解鎖音訊播放，並由 rAF 平滑淡入
+            audio.currentTime = 0;
+            audio.volume = 0;
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    audioFadeActive = true;
+                }).catch(e => console.log('Audio play skipped:', e));
+            }
+
+            requestAnimationFrame(masterFrameLoop);
+        }
+
+        function toggleAudioMute() {
+            isMuted = !isMuted;
+            audio.muted = isMuted;
+            muteIcon.className = isMuted
+                ? 'fa-solid fa-volume-xmark text-xs text-zinc-400'
+                : 'fa-solid fa-volume-high text-xs';
+        }
+
+        function showSlideAt(index) {
+            currentPhotoIdx = index % photoList.length;
+            const nextUrl = photoList[currentPhotoIdx];
+            if (activeLayer === 0) {
+                img1.src = nextUrl;
+                img1.style.opacity = '1';
+                img0.style.opacity = '0';
+                activeLayer = 1;
+            } else {
+                img0.src = nextUrl;
+                img0.style.opacity = '1';
+                img1.style.opacity = '0';
+                activeLayer = 0;
+            }
+        }
+
+        function advanceSlideManually() {
+            showSlideAt(currentPhotoIdx + 1);
+            lastSlideMs = performance.now();
+        }
+
+        function applyQuoteEnter(q) {
+            quoteHeadline.textContent = q.headline;
+            quoteEn.textContent = `“${q.en}”`;
+            quoteZh.textContent = q.zh;
+            quoteBox.className = `w-full text-center flex flex-col items-center pure-floating-text ${q.inFx}`;
+        }
+
+        function applyQuoteExit(q) {
+            quoteBox.className = `w-full text-center flex flex-col items-center pure-floating-text ${q.outFx}`;
+        }
+
+        // ============================================================
+        // 4. 雙層聖誕粒子引擎 (柔和飄雪 + obsidian-silk 金色星塵)
+        //    遵守 AGENTS.md: DPR 嚴格限制 <= 2 防行動端發燙
+        // ============================================================
+        const ctx = snowCanvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let snowflakes = [];
+        let stardust = [];
+
+        function resizeSnowCanvas() {
+            const parent = snowCanvas.parentElement;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = parent ? parent.clientWidth : window.innerWidth;
+            height = parent ? parent.clientHeight : window.innerHeight;
+            snowCanvas.width = Math.floor(width * dpr);
+            snowCanvas.height = Math.floor(height * dpr);
+            snowCanvas.style.width = width + 'px';
+            snowCanvas.style.height = height + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeSnowCanvas);
+        resizeSnowCanvas();
+
+        function initSnowAndStardust() {
+            resizeSnowCanvas();
+            snowflakes = [];
+            stardust = [];
+
+            for (let i = 0; i < 42; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.4 + 0.9,
+                    speedY: Math.random() * 0.65 + 0.25,
+                    drift: (Math.random() - 0.5) * 0.4,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.25
+                });
+            }
+
+            // 複用 rising-stardust 意象：溫暖金色星塵緩緩升騰
+            for (let i = 0; i < 28; i++) {
+                stardust.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.9 + 0.7,
+                    speedY: Math.random() * 0.5 + 0.22,
+                    phase: Math.random() * Math.PI * 2,
+                    opacity: Math.random() * 0.55 + 0.2
+                });
+            }
+        }
+
+        function masterFrameLoop(now) {
+            const elapsed = now - experienceStartMs;
+            const t = elapsed * 0.001;
+
+            // (A) 音訊平滑淡入 (0 -> 0.85, 2.2s)
+            if (audioFadeActive) {
+                const volProgress = Math.min(1, elapsed / 2200);
+                audio.volume = volProgress * 0.85;
+                if (volProgress >= 1) audioFadeActive = false;
+            }
+
+            // (B) 先展示 0.9s 的 obsidian-silk Shader，再淡入聖誕攝影大片
+            if (!photosRevealed && elapsed >= 900) {
+                photosRevealed = true;
+                photoContainer.style.opacity = '1';
+                lastSlideMs = now;
+            }
+
+            // (C) 每 6.0s 切換下一張聖誕大片
+            if (photosRevealed && now - lastSlideMs >= 6000) {
+                showSlideAt(currentPhotoIdx + 1);
+                lastSlideMs = now;
+            }
+
+            // (D) 雙語金句時序狀態機
+            const phaseElapsed = now - quotePhaseStartMs;
+            if (quotePhase === 'waiting' && elapsed >= 1800) {
+                applyQuoteEnter(dynamicQuotes[currentQuoteIdx]);
+                quotePhase = 'in';
+                quotePhaseStartMs = now;
+            } else if (quotePhase === 'in' && phaseElapsed >= 5200) {
+                applyQuoteExit(dynamicQuotes[currentQuoteIdx]);
+                quotePhase = 'out';
+                quotePhaseStartMs = now;
+            } else if (quotePhase === 'out' && phaseElapsed >= 2600) {
+                currentQuoteIdx = (currentQuoteIdx + 1) % dynamicQuotes.length;
+                applyQuoteEnter(dynamicQuotes[currentQuoteIdx]);
+                quotePhase = 'in';
+                quotePhaseStartMs = now;
+            }
+
+            // (E) 粒子渲染
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                const s = snowflakes[i];
+                s.y += s.speedY;
+                s.x += Math.sin(t * 1.1 + s.phase) * 0.35 + s.drift;
+                if (s.y > height + 10) {
+                    s.y = -8;
+                    s.x = Math.random() * width;
+                }
+                if (s.x < -10) s.x = width + 8;
+                if (s.x > width + 10) s.x = -8;
+
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 250, 240, ${s.opacity})`;
+                ctx.shadowColor = 'rgba(255, 245, 220, 0.5)';
+                ctx.shadowBlur = 4;
+                ctx.fill();
+            }
+
+            for (let i = 0; i < stardust.length; i++) {
+                const d = stardust[i];
+                d.y -= d.speedY;
+                d.x += Math.sin(t * 1.5 + d.phase) * 0.3;
+                if (d.y < -10) {
+                    d.y = height + 8;
+                    d.x = Math.random() * width;
+                }
+                const pulse = 0.7 + 0.3 * Math.sin(t * 2.6 + d.phase);
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(230, 202, 146, ${d.opacity * pulse})`;
+                ctx.shadowColor = 'rgba(201, 169, 110, 0.75)';
+                ctx.shadowBlur = 6;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(masterFrameLoop);
+        }
+    </script>
+</body>
+</html>
