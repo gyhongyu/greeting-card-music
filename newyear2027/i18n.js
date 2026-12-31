@@ -41,14 +41,23 @@ window.NY2027_I18N = (function () {
             shareTitle: '分享賀卡',
             blessings: [
                 { main: '新年快樂 · 2027', sub: '願璀璨煙火點亮你新一年的每一天' },
+                { main: '泰姬瑪哈 · 永恆之美', sub: '願新歲時光如大理石穹頂般溫潤典雅' },
+                { main: '臺北 101 · 層峰躍升', sub: '步步高升、直衝雲霄，迎向璀璨新高峰' },
+                { main: '東方明珠 · 萬家燈火', sub: '城市璀璨、前程似錦，照亮每段新航程' },
+                { main: '盛開蓮華 · 平安喜樂', sub: '願身心澄明、花開富貴、萬事祥和' },
                 { main: '星海漫遊 · 遠見啟程', sub: '在無垠星軌間，遇見更寬廣的世界' },
                 { main: '愛與溫暖 · 常伴身旁', sub: '願每一份真心與善意，都被溫柔以待' },
+                { main: '祈願天燈 · 心願升空', sub: '所有美好的祝福，都順著暖光奔赴而來' },
                 { main: '舉杯歡慶 · 豐盈順遂', sub: '敬過去的精彩，更敬 2027 的無限可能' },
                 { main: '榮耀加冕 · 耀眼綻放', sub: '願你的努力與才華，在今年熠熠生輝' },
+                { main: '明月星辰 · 溫柔相伴', sub: '願每個夜晚都安寧舒心、美夢成真' },
                 { main: '閃耀如星 · 希望長明', sub: '每一個夢想，都值得被整片夜空看見' },
                 { main: '乘勢起飛 · 破雲致遠', sub: '2027 一路向前，直衝全新高度' },
                 { main: '破繭蝶舞 · 自由喜樂', sub: '迎接嶄新蛻變，活出最絢爛的季節' },
-                { main: '環抱世界 · 和平共榮', sub: '跨越山海與時區，同享新歲安康' }
+                { main: '夢想升空 · 奔向遠方', sub: '乘著希望之風，開啟最精彩的新旅程' },
+                { main: '璀璨如鑽 · 恒久閃耀', sub: '願珍貴的友誼與成就，歷久彌新' },
+                { main: '樂聲飛揚 · 歡笑不斷', sub: '讓每一天都像今晚般輕快、充滿節奏' },
+                { main: '環抱世界 · 四海同慶', sub: '跨越山海與時區，共祝 2027 平安豐盛' }
             ],
             letter: {
                 badge: '2027 新年典藏賀詞',
@@ -121,14 +130,23 @@ window.NY2027_I18N = (function () {
             shareTitle: 'Share Card',
             blessings: [
                 { main: 'HAPPY NEW YEAR 2027', sub: 'May every rising spark fill your year with joy and light' },
+                { main: 'TAJ MAHAL · TIMELESS GRACE', sub: 'Wishing you enduring beauty, harmony, and peace' },
+                { main: 'TAIPEI 101 · RISE HIGHER', sub: 'May 2027 lift you gracefully to dazzling new heights' },
+                { main: 'ORIENTAL PEARL · BRIGHT HORIZONS', sub: 'Vibrant city lights and bold opportunities ahead' },
+                { main: 'BLOOMING LOTUS · SERENE JOY', sub: 'Pure peace, warm blessings, and flourishing days' },
                 { main: 'BEYOND NEW HORIZONS', sub: 'Explore vast orbits and bold new worlds in 2027' },
                 { main: 'LOVE, WARMTH & GRACE', sub: 'May kindness and laughter surround everyone you cherish' },
+                { main: 'RISING WISH LANTERNS', sub: 'Sending bright hopes soaring warmly into the night sky' },
                 { main: 'CHEERS TO 2027', sub: 'Here is to unforgettable nights and triumphant days ahead' },
                 { main: 'CROWNED IN BRILLIANCE', sub: 'May every dream you chase shine with timeless pride' },
+                { main: 'MOONLIGHT & STARDUST', sub: 'Wishing you calm nights and bright inspiring mornings' },
                 { main: 'SHINE LIKE A STAR', sub: 'Your brightest moments are rising across the midnight sky' },
                 { main: 'READY FOR LIFTOFF', sub: 'Soar higher, dream bigger, and make 2027 extraordinary' },
                 { main: 'SPREAD YOUR WINGS', sub: 'Embrace fresh beginnings and joyful transformation' },
-                { main: 'ONE WORLD · ONE LIGHT', sub: 'Sending peace, health, and celebration across every timezone' }
+                { main: 'DRIFT INTO WONDER', sub: 'May adventure and curiosity carry you far this year' },
+                { main: 'DIAMOND BRILLIANCE', sub: 'Timeless friendships and sparkling success all year long' },
+                { main: 'DANCE TO THE RHYTHM', sub: 'May every day play like a joyful celebration song' },
+                { main: 'ONE WORLD · ONE LIGHT', sub: 'Warmest New Year wishes across every mile and timezone' }
             ],
             letter: {
                 badge: '2027 NEW YEAR EDITION',

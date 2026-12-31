@@ -117,7 +117,7 @@
         if (stage === '3d') {
             blessingIdx = idx;
             blessingPhase = 'in';
-            blessingTimer = 13.0;
+            blessingTimer = 4.6;
             renderBlessing();
             els.blessingCard.classList.remove('is-out');
             els.blessingCard.classList.add('is-in');
