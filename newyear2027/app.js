@@ -63,7 +63,24 @@
         letterParagraphs: $('letter-paragraphs'),
         letterSender: $('letter-sender'),
         letterShareBtn: $('letter-share-btn'),
-        letterCopyBtn: $('letter-copy-btn')
+        letterCopyBtn: $('letter-copy-btn'),
+        shareDialog: $('share-dialog'),
+        shareCloseBtn: $('share-close-btn'),
+        shareBadge: $('share-badge'),
+        shareHeading: $('share-heading'),
+        shareNameLabel: $('share-name-label'),
+        shareNameInput: $('share-name-input'),
+        shareGreetingPreview: $('share-greeting-preview'),
+        shareBgmLabel: $('share-bgm-label'),
+        shareBgmVocal: $('share-bgm-vocal'),
+        shareBgmInst: $('share-bgm-inst'),
+        shareLangLabel: $('share-lang-label'),
+        shareLangAuto: $('share-lang-auto'),
+        shareLangZh: $('share-lang-zh'),
+        shareLangEn: $('share-lang-en'),
+        shareUrlPreview: $('share-url-preview'),
+        shareNowBtn: $('share-now-btn'),
+        shareCopyBtn: $('share-copy-btn')
     };
 
     const BGM_TRACKS = {
@@ -86,8 +103,11 @@
     let preloadStart = performance.now();
     let lastTick = performance.now();
 
-    let targetVol = 0.9;
+    let targetVol = 0.85;
+    let videoVol = 0.78;
     let currentVol = 0.0;
+    let shareBgmChoice = bgmMode;
+    let shareLangChoice = 'auto';
     let toastTimer = 0;
     let hintTimer = 0;
     let blessingIdx = 0;
@@ -247,6 +267,8 @@
         if (beatsCtrl) beatsCtrl.stop();
         try {
             els.video.currentTime = 0;
+            els.video.muted = muted;
+            els.video.volume = videoVol;
             if (!paused) els.video.play().catch(() => {});
         } catch (e) {}
         updateStageButtons();
@@ -350,6 +372,77 @@
         updateStageButtons();
         renderBlessing();
         renderLetter();
+        renderShareDialog();
+    }
+
+    function sanitizeShareName(raw) {
+        return String(raw || '')
+            .trim()
+            .replace(/[\u0000-\u001f\u007f<>]/g, '')
+            .replace(/[,，。!！?？;；:：、\s]+$/g, '')
+            .trim()
+            .slice(0, 40);
+    }
+
+    function buildShareUrl() {
+        const u = new URL(window.location.href);
+        u.search = '';
+        const name = sanitizeShareName(els.shareNameInput ? els.shareNameInput.value : '');
+        if (name) u.searchParams.set('to', name);
+        if (shareBgmChoice === 'inst') u.searchParams.set('bgm', 'inst');
+        if (shareLangChoice === 'zh' || shareLangChoice === 'en') {
+            u.searchParams.set('lang', shareLangChoice);
+        }
+        return u.toString();
+    }
+
+    function renderShareDialog() {
+        if (!els.shareDialog) return;
+        const pack = I18N.getCopy();
+        const s = pack.share;
+        els.shareBadge.textContent = s.dialogBadge;
+        els.shareHeading.textContent = s.dialogHeading;
+        els.shareNameLabel.textContent = s.nameLabel;
+        els.shareNameInput.placeholder = s.namePlaceholder;
+        els.shareBgmLabel.textContent = s.bgmLabel;
+        els.shareBgmVocal.textContent = s.bgmVocalOpt;
+        els.shareBgmInst.textContent = s.bgmInstOpt;
+        els.shareLangLabel.textContent = s.langOptLabel;
+        els.shareLangAuto.textContent = s.langAutoOpt;
+        els.shareLangZh.textContent = s.langZhOpt;
+        els.shareLangEn.textContent = s.langEnOpt;
+        els.shareNowBtn.textContent = s.shareNowBtn;
+        els.shareCopyBtn.textContent = s.copyUrlBtn;
+        els.shareCloseBtn.title = pack.letter.closeBtn;
+        els.shareCloseBtn.setAttribute('aria-label', pack.letter.closeBtn);
+
+        document.querySelectorAll('[data-share-bgm]').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn.dataset.shareBgm === shareBgmChoice);
+        });
+        document.querySelectorAll('[data-share-lang]').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn.dataset.shareLang === shareLangChoice);
+        });
+
+        const name = sanitizeShareName(els.shareNameInput.value);
+        const previewText = name
+            ? pack.letter.recipientFormat.replace('{name}', name)
+            : pack.letter.defaultRecipient;
+        els.shareGreetingPreview.textContent = `${s.previewPrefix}${previewText}`;
+        els.shareUrlPreview.textContent = buildShareUrl();
+    }
+
+    function openShareDialog() {
+        shareBgmChoice = bgmMode;
+        if (!els.shareNameInput.value && I18N.getRecipient()) {
+            els.shareNameInput.value = I18N.getRecipient();
+        }
+        if (els.letterDialog.open) els.letterDialog.close();
+        renderShareDialog();
+        if (typeof els.shareDialog.showModal === 'function') {
+            els.shareDialog.showModal();
+        } else {
+            els.shareDialog.setAttribute('open', '');
+        }
     }
 
     function markGateReady() {
@@ -414,26 +507,50 @@
         showToast(bgmMode === 'vocal' ? pack.bgmSwitchedVocal : pack.bgmSwitchedInst);
     }
 
-    function handleShare() {
+    function shareGeneratedLink() {
         const pack = I18N.getCopy();
-        const url = window.location.href;
+        const url = buildShareUrl();
+        const name = sanitizeShareName(els.shareNameInput.value);
+        const text = name
+            ? pack.share.textNamed.replace('{name}', name)
+            : pack.share.text;
         if (navigator.share) {
-            navigator.share({ title: pack.share.title, text: pack.share.text, url }).catch(() => {});
+            navigator.share({ title: pack.share.title, text, url }).catch(() => {});
             return;
         }
-        copyLink();
+        copyText(url);
     }
 
-    function copyLink() {
+    function copyText(url) {
         const pack = I18N.getCopy();
-        const url = window.location.href;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(url)
                 .then(() => showToast(pack.share.copiedToast))
-                .catch(() => showToast(pack.share.copyFailToast));
+                .catch(() => fallbackCopy(url));
         } else {
+            fallbackCopy(url);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const pack = I18N.getCopy();
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(ok ? pack.share.copiedToast : pack.share.copyFailToast);
+        } catch (e) {
             showToast(pack.share.copyFailToast);
         }
+    }
+
+    function copyLink() {
+        copyText(window.location.href);
     }
 
     function initPreload() {
@@ -499,8 +616,10 @@
         els.btnSound.addEventListener('click', () => {
             muted = !muted;
             els.bgm.muted = muted;
+            els.video.muted = muted;
             if (!muted && phase === 'playing' && !paused) {
                 els.bgm.play().catch(() => {});
+                if (stage === 'video') els.video.play().catch(() => {});
             }
             updateSoundIcons();
         });
@@ -539,15 +658,19 @@
         els.letterCloseBtn.addEventListener('click', () => els.letterDialog.close());
 
         if (!('closedBy' in HTMLDialogElement.prototype)) {
-            let pressedOutside = false;
-            const outside = (e) => {
-                const r = els.letterDialog.getBoundingClientRect();
-                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            const bindOutsideClose = (dlg) => {
+                let pressedOutside = false;
+                const outside = (e) => {
+                    const r = dlg.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+                dlg.addEventListener('pointerup', (e) => {
+                    if (pressedOutside && outside(e)) dlg.close();
+                });
             };
-            els.letterDialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
-            els.letterDialog.addEventListener('pointerup', (e) => {
-                if (pressedOutside && outside(e)) els.letterDialog.close();
-            });
+            bindOutsideClose(els.letterDialog);
+            bindOutsideClose(els.shareDialog);
         }
 
         els.keepsakeCard.addEventListener('pointermove', (e) => {
@@ -563,9 +686,27 @@
             els.keepsakeCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
         });
 
-        els.letterShareBtn.addEventListener('click', handleShare);
+        els.letterShareBtn.addEventListener('click', openShareDialog);
         els.letterCopyBtn.addEventListener('click', copyLink);
-        els.btnShare.addEventListener('click', handleShare);
+        els.btnShare.addEventListener('click', openShareDialog);
+
+        // Personalized Share Dialog controls
+        els.shareCloseBtn.addEventListener('click', () => els.shareDialog.close());
+        els.shareNameInput.addEventListener('input', renderShareDialog);
+        document.querySelectorAll('[data-share-bgm]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                shareBgmChoice = btn.dataset.shareBgm;
+                renderShareDialog();
+            });
+        });
+        document.querySelectorAll('[data-share-lang]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                shareLangChoice = btn.dataset.shareLang;
+                renderShareDialog();
+            });
+        });
+        els.shareNowBtn.addEventListener('click', shareGeneratedLink);
+        els.shareCopyBtn.addEventListener('click', () => copyText(buildShareUrl()));
 
         // Tap / drag anywhere on stage -> interactive fireworks & 3D parallax!
         let dragging = false;

@@ -63,8 +63,23 @@ window.NY2027_I18N = (function () {
             share: {
                 title: 'Happy New Year 2027 · 萬象輝耀',
                 text: '送你一張專屬 2027 新年煙火音樂賀卡，點開一起慶祝跨年！',
-                copiedToast: '已複製賀卡連結',
-                copyFailToast: '請手動複製網址列連結'
+                textNamed: '{name}，送你一張專屬 2027 新年煙火音樂賀卡，點開一起慶祝跨年！',
+                dialogBadge: '專屬分享連結',
+                dialogHeading: '製作專屬祝福連結',
+                nameLabel: '收件人姓名或稱謂（選填）',
+                namePlaceholder: '例如：王總、陳老師、Alex',
+                previewPrefix: '開場問候預覽：',
+                bgmLabel: '預設配樂',
+                bgmVocalOpt: '歡唱派對',
+                bgmInstOpt: '商務純樂',
+                langOptLabel: '開啟語言',
+                langAutoOpt: '自動判斷',
+                langZhOpt: '繁體中文',
+                langEnOpt: 'English',
+                shareNowBtn: '立即分享',
+                copyUrlBtn: '複製連結',
+                copiedToast: '已複製專屬賀卡連結',
+                copyFailToast: '請手動複製上方連結'
             },
             sparkToast: '新年快樂！火花齊放 ✨'
         },
@@ -123,8 +138,23 @@ window.NY2027_I18N = (function () {
             share: {
                 title: 'Happy New Year 2027 · Celestial Luminance',
                 text: 'Open your festive New Year 2027 fireworks & music card — let’s celebrate together!',
-                copiedToast: 'Card link copied to clipboard',
-                copyFailToast: 'Please copy the link from the address bar'
+                textNamed: '{name}, open your personal New Year 2027 fireworks & music card — let’s celebrate together!',
+                dialogBadge: 'PERSONALIZED SHARE',
+                dialogHeading: 'Create Personal Link',
+                nameLabel: 'Recipient name or title (optional)',
+                namePlaceholder: 'e.g. Alex, Sarah, Mr. Chen',
+                previewPrefix: 'Greeting preview: ',
+                bgmLabel: 'Default soundtrack',
+                bgmVocalOpt: 'Vocal Party',
+                bgmInstOpt: 'Instrumental',
+                langOptLabel: 'Language',
+                langAutoOpt: 'Auto',
+                langZhOpt: '繁體中文',
+                langEnOpt: 'English',
+                shareNowBtn: 'Share Now',
+                copyUrlBtn: 'Copy Link',
+                copiedToast: 'Personal card link copied!',
+                copyFailToast: 'Please copy the link above manually'
             },
             sparkToast: 'Happy New Year 2027! ✨'
         }

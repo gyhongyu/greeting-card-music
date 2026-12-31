@@ -673,6 +673,89 @@ dialog.letter-dialog[open] {
     border-color: rgba(255, 255, 255, 0.25);
 }
 
+/* ================= SHARE BUILDER DIALOG ================= */
+.share-card {
+    transform: none !important;
+}
+
+.share-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(254, 243, 199, 0.85);
+    margin: 0.9rem 0 0.42rem;
+}
+
+.share-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.95rem;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(244, 211, 140, 0.42);
+    background: rgba(8, 5, 6, 0.72);
+    color: #fffdf7;
+    font-size: 0.95rem;
+    outline: none;
+    user-select: text;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.share-input:focus {
+    border-color: rgba(254, 243, 199, 0.9);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+}
+
+.share-preview {
+    margin: 0.45rem 0 0;
+    font-size: 0.82rem;
+    color: var(--gold-main);
+    min-height: 1.2em;
+}
+
+.share-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.share-pill {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 248, 232, 0.84);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.share-pill.is-selected {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.52), rgba(185, 28, 28, 0.42));
+    border-color: rgba(254, 243, 199, 0.85);
+    color: #fffdf5;
+}
+
+.share-url-box {
+    margin: 1rem 0 1.15rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.85rem;
+    border: 1px dashed rgba(244, 211, 140, 0.35);
+    background: rgba(6, 4, 5, 0.62);
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.share-url-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #fde68a;
+    line-height: 1.45;
+}
+
 /* ================= TOAST ================= */
 .ny-toast {
     position: fixed;
