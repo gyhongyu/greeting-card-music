@@ -26,13 +26,14 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
     <!-- ZERO External CDNs — instant loading worldwide including Mainland China -->
-    <link rel="stylesheet" href="./styles.css?v=2">
-    <script src="./i18n.js?v=2" defer></script>
-    <script src="./app.js?v=2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=4">
+    <script src="./i18n.js?v=4" defer></script>
+    <script src="./beats3d.js?v=4" defer></script>
+    <script src="./app.js?v=4" defer></script>
 </head>
 <body>
-    <!-- Full-Bleed Cinematic Video Stage (same-origin, faststart streaming) -->
-    <div class="stage-wrap">
+    <!-- Full-Bleed Act I Cinematic Video Stage (plays once -> crossfades to live 3D Beat Show!) -->
+    <div id="video-stage" class="stage-wrap">
         <video
             id="cinema-video"
             class="cinema-video"
@@ -45,14 +46,16 @@
             x5-video-player-type="h5"
             x5-video-player-fullscreen="false"
             muted
-            loop
         ></video>
     </div>
+
+    <!-- Act II Real-Time Music-Reactive 3D Beat Stage (Zero-CDN Canvas 3D Engine) -->
+    <canvas id="beats3d-canvas" class="beats3d-canvas is-hidden" aria-hidden="true"></canvas>
 
     <!-- Contrast Scrim -->
     <div class="cine-scrim" aria-hidden="true"></div>
 
-    <!-- Lightweight Interactive Golden Spark Overlay -->
+    <!-- Lightweight Interactive Golden Spark Overlay (for Act I video taps & shared input) -->
     <canvas id="spark-canvas" aria-hidden="true"></canvas>
 
     <!-- Background Music (default: Midnight_Promise vocal; lazy-switches to bgm_inst.mp3) -->
@@ -117,6 +120,14 @@
                 </svg>
             </button>
 
+            <button id="btn-gyro" type="button" class="icon-btn" aria-label="Gyroscope 3D" title="Gyroscope 3D" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <ellipse cx="12" cy="12" rx="9" ry="4"/>
+                    <path d="M12 3a9 9 0 0 0 0 18"/>
+                </svg>
+            </button>
+
             <button id="btn-sound" type="button" class="icon-btn" aria-label="Mute" title="Mute">
                 <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -159,6 +170,28 @@
                     <path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>
                     <path d="M4.93 4.93l3.54 3.54M15.54 15.54l3.53 3.53M19.07 4.93l-3.53 3.54M8.46 15.54l-3.53 3.53"/>
                     <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                </svg>
+            </button>
+
+            <button id="btn-morph" type="button" class="icon-btn" aria-label="Switch 3D Formation" title="Switch 3D Formation" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                    <polyline points="2 12 12 17 22 12"/>
+                    <polyline points="2 17 12 22 22 17"/>
+                </svg>
+            </button>
+
+            <button id="btn-stage" type="button" class="icon-btn" aria-label="Switch Stage" title="Switch Stage">
+                <!-- 3D cube icon shown during video to jump straight to 3D Beat Show -->
+                <svg id="icon-to-3d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <!-- Film icon shown during 3D Beat Show to replay Movie Intro -->
+                <svg id="icon-to-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <polygon points="10,9 16,12 10,15" fill="currentColor"/>
                 </svg>
             </button>
 

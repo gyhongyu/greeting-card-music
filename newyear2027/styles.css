@@ -18,6 +18,11 @@
     }
 }
 
+/* Ensure HTML [hidden] always wins over author display rules (fixes doubled icons!) */
+[hidden], .icon-btn svg[hidden] {
+    display: none !important;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -50,6 +55,30 @@ html, body {
     z-index: 0;
     background: #090608 url('newyear2027_poster.webp') center / cover no-repeat;
     overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.9s ease-in-out;
+}
+
+.stage-wrap.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Act II Real-Time Music-Reactive 3D Canvas */
+.beats3d-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.9s ease-in-out;
+}
+
+.beats3d-canvas.is-hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .cinema-video {

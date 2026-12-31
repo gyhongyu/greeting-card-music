@@ -1,14 +1,17 @@
 /**
- * app.js - Zero-CDN Cinematic Video + Dual BGM + Interactive Spark Controller
- * Uses a single requestAnimationFrame loop (zero setInterval / setTimeout!).
+ * app.js - Hybrid Act I (Cinematic Video Intro) -> Act II (Music-Reactive 3D Beat Show) Controller
+ * Zero external CDNs. Single requestAnimationFrame loop (zero setInterval / setTimeout!).
  */
 
 (function () {
     const I18N = window.NY2027_I18N;
+    const BEATS3D = window.NY2027_BEATS3D;
     const $ = (id) => document.getElementById(id);
 
     const els = {
+        videoStage: $('video-stage'),
         video: $('cinema-video'),
+        beatsCanvas: $('beats3d-canvas'),
         bgm: $('bgm-player'),
         sparkCanvas: $('spark-canvas'),
         toast: $('ny-toast'),
@@ -31,6 +34,7 @@
         btnBgm: $('btn-bgm'),
         iconBgmVocal: $('icon-bgm-vocal'),
         iconBgmInst: $('icon-bgm-inst'),
+        btnGyro: $('btn-gyro'),
         btnSound: $('btn-sound'),
         iconSoundOn: $('icon-sound-on'),
         iconSoundOff: $('icon-sound-off'),
@@ -43,6 +47,10 @@
         blessingSub: $('blessing-sub'),
         tapHint: $('tap-hint'),
         btnSpark: $('btn-spark'),
+        btnMorph: $('btn-morph'),
+        btnStage: $('btn-stage'),
+        iconTo3d: $('icon-to-3d'),
+        iconToVideo: $('icon-to-video'),
         btnLetter: $('btn-letter'),
         btnReplay: $('btn-replay'),
         btnShare: $('btn-share'),
@@ -68,6 +76,8 @@
 
     let bgmMode = (params.get('bgm') || '').toLowerCase() === 'inst' ? 'inst' : 'vocal';
     let phase = 'preload'; // 'preload' | 'ready' | 'playing'
+    let stage = 'video';   // 'video' (Act I Movie Intro) | '3d' (Act II Music-Reactive 3D)
+    let formationIdx = 0;
     let muted = false;
     let paused = false;
     let posterReady = false;
@@ -84,11 +94,14 @@
     let blessingPhase = 'in';
     let blessingTimer = 0;
 
-    // Set initial default soundtrack (only loads ONE track on initial page open!)
+    // Initialize default soundtrack (only loads ONE track on initial page open!)
     els.bgm.src = BGM_TRACKS[bgmMode];
     els.bgm.volume = 0;
 
-    /* ---------------- LIGHTWEIGHT CANVAS 2D GOLDEN SPARK ENGINE ---------------- */
+    // Initialize Act II Zero-CDN Music-Reactive 3D Engine
+    const beatsCtrl = BEATS3D ? BEATS3D.create(els.beatsCanvas, els.bgm) : null;
+
+    /* ---------------- LIGHTWEIGHT CANVAS 2D GOLDEN SPARK OVERLAY (Act I video taps) ---------------- */
     const sCtx = els.sparkCanvas.getContext('2d');
     let sw = 0, sh = 0;
     const sparks = [];
@@ -106,16 +119,14 @@
     resizeSparkCanvas();
     window.addEventListener('resize', resizeSparkCanvas);
 
-    // Subtle soft circular golden bokeh floating gently (ZERO sharp squares!)
-    const bokehCount = reducedMotion ? 8 : 18;
-    for (let i = 0; i < bokehCount; i++) {
+    for (let i = 0; i < (reducedMotion ? 8 : 16); i++) {
         bokeh.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            r: 2.2 + Math.random() * 4.5,
+            r: 2.2 + Math.random() * 4.2,
             vy: -(10 + Math.random() * 18),
             vx: (Math.random() - 0.5) * 8,
-            a: 0.16 + Math.random() * 0.28,
+            a: 0.14 + Math.random() * 0.25,
             ph: Math.random() * Math.PI * 2
         });
     }
@@ -135,17 +146,16 @@
                 color: SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)]
             });
         }
-        // Cap max particles to keep mobile silky
-        while (sparks.length > 360) sparks.shift();
+        while (sparks.length > 320) sparks.shift();
     }
 
     function burstSalvo() {
-        const pts = [
-            [sw * 0.25, sh * 0.3],
-            [sw * 0.5, sh * 0.22],
-            [sw * 0.75, sh * 0.32]
-        ];
-        pts.forEach(([x, y]) => burstSparks(x, y, 48, 1.15));
+        if (stage === '3d' && beatsCtrl) {
+            beatsCtrl.launchSalvo();
+        } else {
+            [[sw * 0.25, sh * 0.3], [sw * 0.5, sh * 0.22], [sw * 0.75, sh * 0.32]]
+                .forEach(([x, y]) => burstSparks(x, y, 48, 1.15));
+        }
         if (navigator.vibrate && !reducedMotion) {
             try { navigator.vibrate([25, 25, 40]); } catch (e) {}
         }
@@ -154,9 +164,8 @@
     function drawSparks(dt, nowSec) {
         if (!sCtx) return;
         sCtx.clearRect(0, 0, sw, sh);
-        if (phase !== 'playing') return;
+        if (phase !== 'playing' || stage === '3d') return;
 
-        // Soft glowing bokeh circles
         sCtx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < bokeh.length; i++) {
             const b = bokeh[i];
@@ -179,19 +188,13 @@
             sCtx.fill();
         }
 
-        // Interactive radial firework sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
             const s = sparks[i];
             if (!paused) {
-                s.x += s.vx;
-                s.y += s.vy;
-                s.vx *= 0.968;
-                s.vy = s.vy * 0.968 + 0.09;
+                s.x += s.vx; s.y += s.vy;
+                s.vx *= 0.968; s.vy = s.vy * 0.968 + 0.09;
                 s.life -= dt * s.decay;
-                if (s.life <= 0) {
-                    sparks.splice(i, 1);
-                    continue;
-                }
+                if (s.life <= 0) { sparks.splice(i, 1); continue; }
             }
             const a = Math.max(0, s.life);
             sCtx.globalAlpha = a;
@@ -202,6 +205,51 @@
         }
         sCtx.globalAlpha = 1;
         sCtx.globalCompositeOperation = 'source-over';
+    }
+
+    /* ---------------- STAGE SWITCHING: ACT I VIDEO <-> ACT II 3D BEAT SHOW ---------------- */
+    function updateStageButtons() {
+        const pack = I18N.getCopy();
+        const in3d = stage === '3d';
+        els.iconTo3d.hidden = in3d;
+        els.iconToVideo.hidden = !in3d;
+        els.btnMorph.hidden = !in3d;
+        els.btnGyro.hidden = !in3d;
+        const label = in3d ? pack.stageToVideoTitle : pack.stageTo3dTitle;
+        els.btnStage.title = label;
+        els.btnStage.setAttribute('aria-label', label);
+    }
+
+    function enter3DBeatShow(announce = true) {
+        if (stage === '3d') return;
+        stage = '3d';
+        els.videoStage.classList.add('is-hidden');
+        els.beatsCanvas.classList.remove('is-hidden');
+        if (sCtx) sCtx.clearRect(0, 0, sw, sh);
+        sparks.length = 0;
+        try { els.video.pause(); } catch (e) {}
+        if (beatsCtrl) {
+            beatsCtrl.start();
+            beatsCtrl.setPaused(paused);
+        }
+        updateStageButtons();
+        if (announce) {
+            showToast(I18N.getCopy().entering3dToast, 2.2);
+        }
+        els.tapHint.classList.remove('is-faded');
+        hintTimer = 5.0;
+    }
+
+    function enterVideoIntro() {
+        stage = 'video';
+        els.beatsCanvas.classList.add('is-hidden');
+        els.videoStage.classList.remove('is-hidden');
+        if (beatsCtrl) beatsCtrl.stop();
+        try {
+            els.video.currentTime = 0;
+            if (!paused) els.video.play().catch(() => {});
+        } catch (e) {}
+        updateStageButtons();
     }
 
     /* ---------------- UI HELPERS ---------------- */
@@ -286,6 +334,8 @@
 
         [
             [els.btnSpark, pack.sparkTitle],
+            [els.btnMorph, pack.morphTitle],
+            [els.btnGyro, pack.gyroTitle],
             [els.btnLetter, pack.letterTitle],
             [els.btnReplay, pack.replayTitle],
             [els.btnShare, pack.shareTitle]
@@ -297,6 +347,7 @@
         updateSoundIcons();
         updateBgmIcons();
         updatePauseIcons();
+        updateStageButtons();
         renderBlessing();
         renderLetter();
     }
@@ -312,7 +363,7 @@
         els.gateEnterText.textContent = I18N.getCopy().loadingReady;
     }
 
-    function startExperience() {
+    function startExperience(jumpTo3d = false) {
         phase = 'playing';
         paused = false;
         blessingIdx = 0;
@@ -332,18 +383,21 @@
         els.blessingCard.classList.add('is-in');
 
         try {
-            els.video.currentTime = 0;
-            els.video.play().catch(() => {});
-        } catch (e) {}
-
-        try {
             els.bgm.currentTime = 0;
             els.bgm.volume = 0;
             els.bgm.muted = muted;
+            if (beatsCtrl && beatsCtrl.unlockAudioFromGesture) {
+                beatsCtrl.unlockAudioFromGesture();
+            }
             els.bgm.play().catch(() => {});
         } catch (e) {}
 
-        burstSalvo();
+        if (jumpTo3d || params.get('mode') === '3d') {
+            enter3DBeatShow(false);
+        } else {
+            enterVideoIntro();
+            burstSalvo();
+        }
         updatePauseIcons();
     }
 
@@ -355,9 +409,7 @@
         currentVol = 0.0;
         els.bgm.volume = 0;
         els.bgm.muted = muted;
-        if (wasPlaying) {
-            els.bgm.play().catch(() => {});
-        }
+        if (wasPlaying) els.bgm.play().catch(() => {});
         updateBgmIcons();
         showToast(bgmMode === 'vocal' ? pack.bgmSwitchedVocal : pack.bgmSwitchedInst);
     }
@@ -396,12 +448,19 @@
             els.video.addEventListener('loadeddata', () => { videoReady = true; }, { once: true });
             els.video.addEventListener('canplay', () => { videoReady = true; }, { once: true });
         }
+
+        // KEY MAGIC: When the 14.6s movie intro finishes, crossfade seamlessly into live Music-Reactive 3D!
+        els.video.addEventListener('ended', () => {
+            if (phase === 'playing' && stage === 'video') {
+                enter3DBeatShow(true);
+            }
+        });
     }
 
     function bindEvents() {
         els.gateEnterBtn.addEventListener('click', () => {
             if (phase !== 'ready') return;
-            startExperience();
+            startExperience(false);
         });
 
         const onToggleLang = () => {
@@ -412,6 +471,30 @@
         els.btnLang.addEventListener('click', onToggleLang);
 
         els.btnBgm.addEventListener('click', switchBgm);
+
+        els.btnStage.addEventListener('click', () => {
+            if (stage === 'video') {
+                enter3DBeatShow(true);
+            } else {
+                enterVideoIntro();
+            }
+        });
+
+        els.btnMorph.addEventListener('click', () => {
+            if (!beatsCtrl) return;
+            formationIdx = (formationIdx + 1) % 3;
+            beatsCtrl.setFormation(formationIdx);
+            showToast(I18N.getCopy().morphNames[formationIdx], 1.8);
+        });
+
+        els.btnGyro.addEventListener('click', () => {
+            if (!beatsCtrl) return;
+            beatsCtrl.enableGyro().then((ok) => {
+                const pack = I18N.getCopy();
+                els.btnGyro.classList.toggle('is-active', ok);
+                showToast(ok ? pack.gyroActiveToast : pack.gyroDeniedToast, 2.2);
+            });
+        });
 
         els.btnSound.addEventListener('click', () => {
             muted = !muted;
@@ -428,9 +511,10 @@
                 els.video.pause();
                 els.bgm.pause();
             } else if (phase === 'playing') {
-                els.video.play().catch(() => {});
+                if (stage === 'video') els.video.play().catch(() => {});
                 if (!muted) els.bgm.play().catch(() => {});
             }
+            if (beatsCtrl) beatsCtrl.setPaused(paused);
             updatePauseIcons();
         });
 
@@ -440,7 +524,7 @@
         });
 
         els.btnReplay.addEventListener('click', () => {
-            startExperience();
+            startExperience(false);
         });
 
         els.btnLetter.addEventListener('click', () => {
@@ -466,7 +550,6 @@
             });
         }
 
-        // Subtle 3D tilt & sheen on keepsake letter
         els.keepsakeCard.addEventListener('pointermove', (e) => {
             if (reducedMotion) return;
             const r = els.keepsakeCard.getBoundingClientRect();
@@ -484,45 +567,60 @@
         els.letterCopyBtn.addEventListener('click', copyLink);
         els.btnShare.addEventListener('click', handleShare);
 
-        // Tap / drag anywhere on stage to burst golden sparks!
+        // Tap / drag anywhere on stage -> interactive fireworks & 3D parallax!
         let dragging = false;
         let lastDrag = 0;
         els.sparkCanvas.addEventListener('pointerdown', (e) => {
             if (phase !== 'playing') return;
             dragging = true;
-            burstSparks(e.clientX, e.clientY, 44, 1.05);
+            if (beatsCtrl && beatsCtrl.resumeAudioContext) beatsCtrl.resumeAudioContext();
+            if (stage === '3d' && beatsCtrl) {
+                beatsCtrl.burstAtScreen(e.clientX, e.clientY);
+            } else {
+                burstSparks(e.clientX, e.clientY, 44, 1.05);
+            }
             if (navigator.vibrate && !reducedMotion) {
                 try { navigator.vibrate(14); } catch (err) {}
             }
         });
-        els.sparkCanvas.addEventListener('pointermove', (e) => {
+        window.addEventListener('pointermove', (e) => {
+            if (beatsCtrl) {
+                beatsCtrl.setPointerTilt(
+                    (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1,
+                    (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1
+                );
+            }
             if (!dragging || phase !== 'playing') return;
             const now = performance.now();
-            if (now - lastDrag > 42) {
+            if (now - lastDrag > 36) {
                 lastDrag = now;
-                burstSparks(e.clientX, e.clientY, 8, 0.52);
+                if (stage === '3d' && beatsCtrl) {
+                    beatsCtrl.trailAtScreen(e.clientX, e.clientY);
+                } else {
+                    burstSparks(e.clientX, e.clientY, 8, 0.52);
+                }
             }
-        });
+        }, { passive: true });
         window.addEventListener('pointerup', () => { dragging = false; });
 
-        // Auto pause when leaving tab/WeChat app to save battery
         document.addEventListener('visibilitychange', () => {
             if (phase !== 'playing' || paused) return;
             if (document.hidden) {
                 els.video.pause();
                 els.bgm.pause();
+                if (beatsCtrl) beatsCtrl.setPaused(true);
             } else {
-                els.video.play().catch(() => {});
+                if (stage === 'video') els.video.play().catch(() => {});
                 if (!muted) els.bgm.play().catch(() => {});
+                if (beatsCtrl) beatsCtrl.setPaused(false);
                 lastTick = performance.now();
             }
         });
     }
 
-    // Single rAF simulation & timeline clock
     function tick(now) {
         requestAnimationFrame(tick);
-        const dt = Math.min((now - lastTick) / 1000, 0.1);
+        const dt = Math.min((now - lastTick) / 1000, 0.05);
         lastTick = now;
 
         if (toastTimer > 0) {
@@ -538,26 +636,22 @@
             els.gateProgressBar.style.width = `${pct}%`;
             els.gateProgressLabel.textContent = `${pct}%`;
 
-            // Strict 3.5s fail-safe timeout so slow cross-border connections NEVER stall
             if ((posterReady && videoReady && elapsed > 0.45) || elapsed >= 3.5) {
                 markGateReady();
             }
             return;
         }
 
-        // Smooth BGM fade-in
         if (phase === 'playing' && !paused && !muted && currentVol < targetVol) {
             currentVol = Math.min(targetVol, currentVol + dt * 0.65);
             try { els.bgm.volume = currentVol; } catch (e) {}
         }
 
-        // Fade subtle tap hint after 5.5s so the screen stays pure cinema
         if (phase === 'playing' && !paused && hintTimer > 0) {
             hintTimer -= dt;
             if (hintTimer <= 0) els.tapHint.classList.add('is-faded');
         }
 
-        // Smooth rotating blessings
         if (phase === 'playing' && !paused) {
             blessingTimer -= dt;
             if (blessingTimer <= 0) {
@@ -577,7 +671,11 @@
             }
         }
 
-        drawSparks(dt, now * 0.001);
+        if (stage === '3d' && beatsCtrl) {
+            beatsCtrl.render(dt);
+        } else {
+            drawSparks(dt, now * 0.001);
+        }
     }
 
     function boot() {
