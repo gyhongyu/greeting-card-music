@@ -122,5 +122,36 @@
         "icon": "fa-snowflake"
       }
     ]
+  },
+  {
+    "id": "card-newyear-2027",
+    "templateId": "standalone",
+    "name": "2027 萬象輝耀 · 3D 互動新年獨立賀卡 (New Year 2027)",
+    "category": "standalone",
+    "isStandalone": true,
+    "standaloneUrl": "newyear2027/",
+    "updatedAt": "2026-12-31",
+    "title": "Happy New Year 2027 · 萬象輝耀",
+    "recipient": "Dear Friends, Partners & Loved Ones,",
+    "paragraphs": [
+      "As the final twilight of 2026 fades across the midnight horizon, a radiant dawn rises to greet 2027.",
+      "Tap the sky to ignite interactive 3D fireworks, glide through golden astrolabe rings, and welcome a luminous year ahead."
+    ],
+    "sender": "CardForge Studio · Happy New Year 2027",
+    "shareCaption": "Happy New Year 2027! Open your interactive 3D fireworks greeting card: https://card.foxlink.co.in/newyear2027/",
+    "coverImage": "newyear2027/newyear2027_hero.webp",
+    "media": {
+      "bgMode": "standalone-microsite",
+      "photos": [
+        "newyear2027/newyear2027_hero.webp"
+      ]
+    },
+    "cta": [
+      {
+        "label": "開啟 2027 新年 3D 微站",
+        "url": "newyear2027/",
+        "icon": "fa-sparkles"
+      }
+    ]
   }
 ]

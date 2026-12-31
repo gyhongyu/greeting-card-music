@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>2027 萬象輝耀 · 新年獨立賀卡 | CardForge</title>
+
+    <!-- Open Graph / WhatsApp / LINE / WeChat / Facebook Preview -->
+    <meta property="og:site_name" content="CardForge Festive Greetings">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Happy New Year 2027 · 萬象輝耀">
+    <meta property="og:description" content="點亮璀璨煙火與歡慶樂章，迎接嶄新 2027。Tap to ignite fireworks and celebrate 2027!">
+    <meta property="og:image" content="https://card.foxlink.co.in/newyear2027/newyear2027_hero.webp">
+    <meta property="og:image:secure_url" content="https://card.foxlink.co.in/newyear2027/newyear2027_hero.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Happy New Year 2027 · 萬象輝耀">
+    <meta name="twitter:description" content="Celebrate a radiant 2027 with cinematic fireworks & music.">
+    <meta name="twitter:image" content="https://card.foxlink.co.in/newyear2027/newyear2027_hero.webp">
+
+    <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+    <!-- ZERO External CDNs — instant loading worldwide including Mainland China -->
+    <link rel="stylesheet" href="./styles.css?v=2">
+    <script src="./i18n.js?v=2" defer></script>
+    <script src="./app.js?v=2" defer></script>
+</head>
+<body>
+    <!-- Full-Bleed Cinematic Video Stage (same-origin, faststart streaming) -->
+    <div class="stage-wrap">
+        <video
+            id="cinema-video"
+            class="cinema-video"
+            src="./newyear2027_cinema.mp4"
+            poster="./newyear2027_poster.webp"
+            preload="auto"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            x5-video-player-type="h5"
+            x5-video-player-fullscreen="false"
+            muted
+            loop
+        ></video>
+    </div>
+
+    <!-- Contrast Scrim -->
+    <div class="cine-scrim" aria-hidden="true"></div>
+
+    <!-- Lightweight Interactive Golden Spark Overlay -->
+    <canvas id="spark-canvas" aria-hidden="true"></canvas>
+
+    <!-- Background Music (default: Midnight_Promise vocal; lazy-switches to bgm_inst.mp3) -->
+    <audio id="bgm-player" preload="auto" loop></audio>
+
+    <!-- Toast Feedback -->
+    <div id="ny-toast" class="ny-toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= WELCOME GATE ================= -->
+    <section id="welcome-gate" class="welcome-gate" aria-label="Welcome Gate">
+        <div class="gate-poster-bg" aria-hidden="true"></div>
+
+        <button id="gate-lang-btn" type="button" class="icon-btn pill-btn gate-lang-corner" aria-label="Switch language" title="Switch language">
+            <span id="gate-lang-label">EN</span>
+        </button>
+
+        <p id="gate-eyebrow" class="gate-eyebrow font-display">HAPPY NEW YEAR 2027</p>
+        <h1 id="gate-title" class="gate-title font-display gold-text">萬象輝耀 · 迎接 2027</h1>
+        <p id="gate-recipient" class="gate-recipient"></p>
+        <p id="gate-subtitle" class="gate-subtitle">點亮璀璨煙火與歡慶樂章，開啟你的專屬新年祝福</p>
+
+        <div id="gate-progress-wrap" class="gate-progress-wrap">
+            <div class="gate-progress-track">
+                <div id="gate-progress-bar" class="gate-progress-bar"></div>
+            </div>
+            <div id="gate-progress-label" class="gate-progress-label">0%</div>
+        </div>
+
+        <button id="gate-enter-btn" type="button" class="gate-btn" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+            </svg>
+            <span id="gate-enter-text">...</span>
+        </button>
+    </section>
+
+    <!-- ================= TOP HUD BAR ================= -->
+    <header id="hud-top" class="hud-top is-hidden">
+        <div class="brand-chip font-display">
+            <i class="brand-dot" aria-hidden="true"></i>
+            <strong>2027</strong>
+            <span>NEW YEAR</span>
+        </div>
+
+        <nav class="hud-controls" aria-label="Card controls">
+            <button id="btn-lang" type="button" class="icon-btn pill-btn" aria-label="Switch language" title="Switch language">
+                <span id="hud-lang-label">EN</span>
+            </button>
+
+            <button id="btn-bgm" type="button" class="icon-btn is-active" aria-label="Switch soundtrack" title="Switch soundtrack">
+                <!-- Mic icon = Vocal celebration mode -->
+                <svg id="icon-bgm-vocal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                </svg>
+                <!-- Music note = Instrumental mode -->
+                <svg id="icon-bgm-inst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M9 18V5l12-2v13"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <circle cx="18" cy="16" r="3"/>
+                </svg>
+            </button>
+
+            <button id="btn-sound" type="button" class="icon-btn" aria-label="Mute" title="Mute">
+                <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+            </button>
+
+            <button id="btn-pause" type="button" class="icon-btn" aria-label="Pause" title="Pause">
+                <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="9" y1="6" x2="9" y2="18"/>
+                    <line x1="15" y1="6" x2="15" y2="18"/>
+                </svg>
+                <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                    <polygon points="8,5 19,12 8,19"/>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ================= FLOATING BLESSINGS (cleanly above dock!) ================= -->
+    <section id="blessing-stage" class="blessing-stage is-hidden" aria-live="polite">
+        <div id="blessing-card" class="blessing-card">
+            <h2 id="blessing-main" class="blessing-main font-display gold-text"></h2>
+            <p id="blessing-sub" class="blessing-sub"></p>
+        </div>
+    </section>
+
+    <!-- ================= BOTTOM ACTION DOCK ================= -->
+    <footer id="hud-bottom" class="hud-bottom is-hidden">
+        <p id="tap-hint" class="tap-hint"></p>
+        <div class="action-dock" role="toolbar" aria-label="Interactive controls">
+            <button id="btn-spark" type="button" class="icon-btn dock-btn-primary" aria-label="Burst Sparks" title="Burst Sparks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>
+                    <path d="M4.93 4.93l3.54 3.54M15.54 15.54l3.53 3.53M19.07 4.93l-3.53 3.54M8.46 15.54l-3.53 3.53"/>
+                    <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                </svg>
+            </button>
+
+            <button id="btn-letter" type="button" class="icon-btn" aria-label="Read New Year Note" title="Read New Year Note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                    <polyline points="3 7 12 13 21 7"/>
+                </svg>
+            </button>
+
+            <button id="btn-replay" type="button" class="icon-btn" aria-label="Replay Intro" title="Replay Intro">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                </svg>
+            </button>
+
+            <button id="btn-share" type="button" class="icon-btn" aria-label="Share Card" title="Share Card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/>
+                    <circle cx="6" cy="12" r="3"/>
+                    <circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ================= NATIVE MODAL <DIALOG>: KEEPSAKE LETTER ================= -->
+    <dialog id="letter-dialog" class="letter-dialog" closedby="any" aria-labelledby="letter-heading">
+        <div class="keepsake-perspective">
+            <article id="keepsake-card" class="keepsake-card">
+                <div class="keepsake-glare" aria-hidden="true"></div>
+                <button id="letter-close-btn" type="button" class="icon-btn keepsake-close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+
+                <span id="letter-badge" class="keepsake-badge font-display"></span>
+                <h1 id="letter-heading" class="keepsake-heading font-display gold-text"></h1>
+                <p id="letter-recipient" class="keepsake-recipient"></p>
+                <div id="letter-paragraphs"></div>
+                <div class="keepsake-divider" aria-hidden="true"></div>
+                <p id="letter-sender" class="keepsake-sender font-display"></p>
+
+                <div class="keepsake-actions">
+                    <button id="letter-share-btn" type="button" class="keepsake-cta"></button>
+                    <button id="letter-copy-btn" type="button" class="keepsake-cta keepsake-cta-ghost"></button>
+                </div>
+            </article>
+        </div>
+    </dialog>
+</body>
+</html>
