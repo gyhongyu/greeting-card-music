@@ -1059,7 +1059,7 @@ window.NY2027_BEATS3D = (function () {
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
-            const horizonY = height * 0.72;
+            const horizonY = height * 0.67;
             const pulseGlow = 0.24 + bassEnergy * 0.26 + flashAlpha * 0.45;
             const hGlow = ctx.createRadialGradient(width * 0.5, horizonY, 20, width * 0.5, horizonY, width * 0.78);
             hGlow.addColorStop(0, `rgba(${flashColor[0]},${flashColor[1]},${flashColor[2]},${pulseGlow})`);
