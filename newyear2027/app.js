@@ -47,7 +47,6 @@
         blessingSub: $('blessing-sub'),
         tapHint: $('tap-hint'),
         btnSpark: $('btn-spark'),
-        btnMorph: $('btn-morph'),
         btnStage: $('btn-stage'),
         iconTo3d: $('icon-to-3d'),
         iconToVideo: $('icon-to-video'),
@@ -71,9 +70,6 @@
         shareNameLabel: $('share-name-label'),
         shareNameInput: $('share-name-input'),
         shareGreetingPreview: $('share-greeting-preview'),
-        shareBgmLabel: $('share-bgm-label'),
-        shareBgmVocal: $('share-bgm-vocal'),
-        shareBgmInst: $('share-bgm-inst'),
         shareLangLabel: $('share-lang-label'),
         shareLangAuto: $('share-lang-auto'),
         shareLangZh: $('share-lang-zh'),
@@ -94,7 +90,6 @@
     let bgmMode = (params.get('bgm') || '').toLowerCase() === 'inst' ? 'inst' : 'vocal';
     let phase = 'preload'; // 'preload' | 'ready' | 'playing'
     let stage = 'video';   // 'video' (Act I Movie Intro) | '3d' (Act II Music-Reactive 3D)
-    let formationIdx = 0;
     let muted = false;
     let paused = false;
     let posterReady = false;
@@ -106,7 +101,6 @@
     let targetVol = 0.85;
     let videoVol = 0.78;
     let currentVol = 0.0;
-    let shareBgmChoice = bgmMode;
     let shareLangChoice = 'auto';
     let toastTimer = 0;
     let hintTimer = 0;
@@ -118,8 +112,17 @@
     els.bgm.src = BGM_TRACKS[bgmMode];
     els.bgm.volume = 0;
 
-    // Initialize Act II Zero-CDN Music-Reactive 3D Engine
-    const beatsCtrl = BEATS3D ? BEATS3D.create(els.beatsCanvas, els.bgm) : null;
+    // Initialize Act II Zero-CDN Auto-Cycling 9-Shape 3D Drone Show
+    const beatsCtrl = BEATS3D ? BEATS3D.create(els.beatsCanvas, els.bgm, (idx) => {
+        if (stage === '3d') {
+            blessingIdx = idx;
+            blessingPhase = 'in';
+            blessingTimer = 13.0;
+            renderBlessing();
+            els.blessingCard.classList.remove('is-out');
+            els.blessingCard.classList.add('is-in');
+        }
+    }) : null;
 
     /* ---------------- LIGHTWEIGHT CANVAS 2D GOLDEN SPARK OVERLAY (Act I video taps) ---------------- */
     const sCtx = els.sparkCanvas.getContext('2d');
@@ -233,7 +236,6 @@
         const in3d = stage === '3d';
         els.iconTo3d.hidden = in3d;
         els.iconToVideo.hidden = !in3d;
-        els.btnMorph.hidden = !in3d;
         els.btnGyro.hidden = !in3d;
         const label = in3d ? pack.stageToVideoTitle : pack.stageTo3dTitle;
         els.btnStage.title = label;
@@ -356,7 +358,6 @@
 
         [
             [els.btnSpark, pack.sparkTitle],
-            [els.btnMorph, pack.morphTitle],
             [els.btnGyro, pack.gyroTitle],
             [els.btnLetter, pack.letterTitle],
             [els.btnReplay, pack.replayTitle],
@@ -389,7 +390,6 @@
         u.search = '';
         const name = sanitizeShareName(els.shareNameInput ? els.shareNameInput.value : '');
         if (name) u.searchParams.set('to', name);
-        if (shareBgmChoice === 'inst') u.searchParams.set('bgm', 'inst');
         if (shareLangChoice === 'zh' || shareLangChoice === 'en') {
             u.searchParams.set('lang', shareLangChoice);
         }
@@ -404,9 +404,6 @@
         els.shareHeading.textContent = s.dialogHeading;
         els.shareNameLabel.textContent = s.nameLabel;
         els.shareNameInput.placeholder = s.namePlaceholder;
-        els.shareBgmLabel.textContent = s.bgmLabel;
-        els.shareBgmVocal.textContent = s.bgmVocalOpt;
-        els.shareBgmInst.textContent = s.bgmInstOpt;
         els.shareLangLabel.textContent = s.langOptLabel;
         els.shareLangAuto.textContent = s.langAutoOpt;
         els.shareLangZh.textContent = s.langZhOpt;
@@ -416,9 +413,6 @@
         els.shareCloseBtn.title = pack.letter.closeBtn;
         els.shareCloseBtn.setAttribute('aria-label', pack.letter.closeBtn);
 
-        document.querySelectorAll('[data-share-bgm]').forEach((btn) => {
-            btn.classList.toggle('is-selected', btn.dataset.shareBgm === shareBgmChoice);
-        });
         document.querySelectorAll('[data-share-lang]').forEach((btn) => {
             btn.classList.toggle('is-selected', btn.dataset.shareLang === shareLangChoice);
         });
@@ -432,7 +426,6 @@
     }
 
     function openShareDialog() {
-        shareBgmChoice = bgmMode;
         if (!els.shareNameInput.value && I18N.getRecipient()) {
             els.shareNameInput.value = I18N.getRecipient();
         }
@@ -597,13 +590,6 @@
             }
         });
 
-        els.btnMorph.addEventListener('click', () => {
-            if (!beatsCtrl) return;
-            formationIdx = (formationIdx + 1) % 3;
-            beatsCtrl.setFormation(formationIdx);
-            showToast(I18N.getCopy().morphNames[formationIdx], 1.8);
-        });
-
         els.btnGyro.addEventListener('click', () => {
             if (!beatsCtrl) return;
             beatsCtrl.enableGyro().then((ok) => {
@@ -693,12 +679,6 @@
         // Personalized Share Dialog controls
         els.shareCloseBtn.addEventListener('click', () => els.shareDialog.close());
         els.shareNameInput.addEventListener('input', renderShareDialog);
-        document.querySelectorAll('[data-share-bgm]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                shareBgmChoice = btn.dataset.shareBgm;
-                renderShareDialog();
-            });
-        });
         document.querySelectorAll('[data-share-lang]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 shareLangChoice = btn.dataset.shareLang;
@@ -793,7 +773,7 @@
             if (hintTimer <= 0) els.tapHint.classList.add('is-faded');
         }
 
-        if (phase === 'playing' && !paused) {
+        if (phase === 'playing' && !paused && stage === 'video') {
             blessingTimer -= dt;
             if (blessingTimer <= 0) {
                 if (blessingPhase === 'in') {

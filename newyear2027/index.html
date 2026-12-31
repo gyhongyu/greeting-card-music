@@ -26,10 +26,10 @@
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
     <!-- ZERO External CDNs — instant loading worldwide including Mainland China -->
-    <link rel="stylesheet" href="./styles.css?v=5">
-    <script src="./i18n.js?v=5" defer></script>
-    <script src="./beats3d.js?v=5" defer></script>
-    <script src="./app.js?v=5" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=6">
+    <script src="./i18n.js?v=6" defer></script>
+    <script src="./beats3d.js?v=6" defer></script>
+    <script src="./app.js?v=6" defer></script>
 </head>
 <body>
     <!-- Full-Bleed Act I Cinematic Video Stage (plays once with stereo firework SFX -> crossfades to live 3D Beat Show!) -->
@@ -173,14 +173,6 @@
                 </svg>
             </button>
 
-            <button id="btn-morph" type="button" class="icon-btn" aria-label="Switch 3D Formation" title="Switch 3D Formation" hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                    <polyline points="2 12 12 17 22 12"/>
-                    <polyline points="2 17 12 22 22 17"/>
-                </svg>
-            </button>
-
             <button id="btn-stage" type="button" class="icon-btn" aria-label="Switch Stage" title="Switch Stage">
                 <!-- 3D cube icon shown during video to jump straight to 3D Beat Show -->
                 <svg id="icon-to-3d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -265,14 +257,6 @@
             <label for="share-name-input" id="share-name-label" class="share-label"></label>
             <input id="share-name-input" type="text" maxlength="40" autocomplete="off" class="share-input" placeholder="e.g. Alex">
             <p id="share-greeting-preview" class="share-preview"></p>
-
-            <div class="share-group">
-                <span id="share-bgm-label" class="share-label"></span>
-                <div class="share-pills" role="group">
-                    <button type="button" class="share-pill is-selected" data-share-bgm="vocal" id="share-bgm-vocal"></button>
-                    <button type="button" class="share-pill" data-share-bgm="inst" id="share-bgm-inst"></button>
-                </div>
-            </div>
 
             <div class="share-group">
                 <span id="share-lang-label" class="share-label"></span>

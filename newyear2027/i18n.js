@@ -41,9 +41,14 @@ window.NY2027_I18N = (function () {
             shareTitle: '分享賀卡',
             blessings: [
                 { main: '新年快樂 · 2027', sub: '願璀璨煙火點亮你新一年的每一天' },
-                { main: '星光滿途 · 萬事勝意', sub: '所有努力與熱愛，都在今年燦爛盛開' },
-                { main: '闔家安康 · 喜樂常伴', sub: '願笑聲與溫暖，常駐你與摯愛身旁' },
-                { main: '乘風啟程 · 共創輝煌', sub: '2027 攜手前行，迎向更耀眼的新章' }
+                { main: '星海漫遊 · 遠見啟程', sub: '在無垠星軌間，遇見更寬廣的世界' },
+                { main: '愛與溫暖 · 常伴身旁', sub: '願每一份真心與善意，都被溫柔以待' },
+                { main: '舉杯歡慶 · 豐盈順遂', sub: '敬過去的精彩，更敬 2027 的無限可能' },
+                { main: '榮耀加冕 · 耀眼綻放', sub: '願你的努力與才華，在今年熠熠生輝' },
+                { main: '閃耀如星 · 希望長明', sub: '每一個夢想，都值得被整片夜空看見' },
+                { main: '乘勢起飛 · 破雲致遠', sub: '2027 一路向前，直衝全新高度' },
+                { main: '破繭蝶舞 · 自由喜樂', sub: '迎接嶄新蛻變，活出最絢爛的季節' },
+                { main: '環抱世界 · 和平共榮', sub: '跨越山海與時區，同享新歲安康' }
             ],
             letter: {
                 badge: '2027 新年典藏賀詞',
@@ -116,9 +121,14 @@ window.NY2027_I18N = (function () {
             shareTitle: 'Share Card',
             blessings: [
                 { main: 'HAPPY NEW YEAR 2027', sub: 'May every rising spark fill your year with joy and light' },
-                { main: 'SHINE BRIGHT IN 2027', sub: 'Cheers to bold dreams, warm friendships, and new milestones' },
-                { main: 'JOY, HEALTH & PEACE', sub: 'Wishing you and your loved ones endless laughter all year long' },
-                { main: 'TO NEW HORIZONS', sub: 'May 2027 be your brightest, happiest chapter yet' }
+                { main: 'BEYOND NEW HORIZONS', sub: 'Explore vast orbits and bold new worlds in 2027' },
+                { main: 'LOVE, WARMTH & GRACE', sub: 'May kindness and laughter surround everyone you cherish' },
+                { main: 'CHEERS TO 2027', sub: 'Here is to unforgettable nights and triumphant days ahead' },
+                { main: 'CROWNED IN BRILLIANCE', sub: 'May every dream you chase shine with timeless pride' },
+                { main: 'SHINE LIKE A STAR', sub: 'Your brightest moments are rising across the midnight sky' },
+                { main: 'READY FOR LIFTOFF', sub: 'Soar higher, dream bigger, and make 2027 extraordinary' },
+                { main: 'SPREAD YOUR WINGS', sub: 'Embrace fresh beginnings and joyful transformation' },
+                { main: 'ONE WORLD · ONE LIGHT', sub: 'Sending peace, health, and celebration across every timezone' }
             ],
             letter: {
                 badge: '2027 NEW YEAR EDITION',

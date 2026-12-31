@@ -1,11 +1,16 @@
 /**
- * beats3d.js - Zero-CDN Music-Reactive 3D Festive Engine for New Year 2027 (v4 Polished)
+ * beats3d.js - Zero-CDN Auto-Cycling 9-Formation 3D Drone Light Show + Music-Reactive Fireworks
  *
- * CRITICAL AUDIO SAFETY:
- *   - NEVER calls createMediaElementSource() on file:/// (opaque origin mutes audio!)
- *   - NEVER creates AudioContext outside a real user gesture (suspended context silences <audio>!)
- *   - Calls unlockAudioFromGesture() ONLY inside the Welcome Gate click handler on http:/https:.
- *   - Always falls back seamlessly to a lively 122 BPM music-synced beat clock if FFT isn't attached.
+ * 9 Unmistakable Concrete 3D Drone-Show Sculptures (auto-morph every ~14s to keep the full 2m39s song mesmerizing!):
+ *   0: "2027" Monument (24K metallic gold core + sparkling outline)
+ *   1: Ringed Saturn Planet (tilted diagonal 3D ring + core)
+ *   2: 3D Beating Heart (pulses dynamically on the bass kick!)
+ *   3: Clinking Champagne Glasses (classic New Year toast + bubbles!)
+ *   4: Royal Crown (crisp 5-point luxury crown + jewel tips!)
+ *   5: Shooting 5-Point Star (rotating faceted star!)
+ *   6: Space Rocket (liftoff into 2027 with flickering flame plume!)
+ *   7: Flapping Butterfly (graceful symmetrical 3D wings!)
+ *   8: Earth Meridian Globe (latitude & longitude wireframe planet!)
  */
 
 window.NY2027_BEATS3D = (function () {
@@ -17,6 +22,9 @@ window.NY2027_BEATS3D = (function () {
         ['#f5f3ff', '#c4b5fd', '#fbbf24'], // Royal Lavender-Gold
         ['#ecfdf5', '#6ee7b7', '#fde68a']  // Jade Emerald-Gold
     ];
+
+    const FORMATION_COUNT = 9;
+    const CENTER_Y = 2.5;
 
     function hexToRgb(hex) {
         const n = parseInt(hex.slice(1), 16);
@@ -30,112 +38,370 @@ window.NY2027_BEATS3D = (function () {
         const h = size / 2;
         const grad = ctx.createRadialGradient(h, h, 0, h, h, h);
         grad.addColorStop(0.0, 'rgba(255,255,255,1)');
-        grad.addColorStop(0.28, `rgba(${r},${g},${b},0.9)`);
-        grad.addColorStop(0.65, `rgba(${r},${g},${b},0.18)`);
+        grad.addColorStop(0.28, `rgba(${r},${g},${b},0.92)`);
+        grad.addColorStop(0.65, `rgba(${r},${g},${b},0.2)`);
         grad.addColorStop(1.0, `rgba(${r},${g},${b},0)`);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
         return c;
     }
 
-    function build2027Points(count) {
-        const cw = 640, ch = 220;
+    /** Sample crisp 2D canvas drawing into centered 3D drone points */
+    function sampleCanvasShape(drawFn, count, worldW, zSpread, tintFn) {
+        const cw = 520, ch = 320;
         const c = document.createElement('canvas');
         c.width = cw; c.height = ch;
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, cw, ch);
-        ctx.strokeStyle = '#fff';
-        ctx.lineWidth = 4;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.font = '900 176px "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif';
-        ctx.strokeText('2027', cw / 2, ch / 2 + 8);
+        drawFn(ctx, cw, ch);
 
         const data = ctx.getImageData(0, 0, cw, ch).data;
         const hits = [];
         for (let y = 0; y < ch; y += 3) {
             for (let x = 0; x < cw; x += 3) {
-                if (data[(y * cw + x) * 4 + 3] > 90) hits.push([x, y]);
+                if (data[(y * cw + x) * 4 + 3] > 95) hits.push([x, y]);
             }
         }
-        const scale = 10.6 / cw;
+        const scale = worldW / cw;
         const out = [];
         for (let i = 0; i < count; i++) {
             const p = hits.length ? hits[Math.floor(Math.random() * hits.length)] : [cw / 2, ch / 2];
-            out.push({
-                x: (p[0] - cw / 2) * scale,
-                y: (ch / 2 - p[1]) * scale + 1.9,
-                z: (Math.random() - 0.5) * 0.45,
-                tint: i % 6 === 0 ? 2 : (i % 3 === 0 ? 0 : 1)
-            });
+            const x = (p[0] - cw / 2) * scale;
+            const y = (ch / 2 - p[1]) * scale + CENTER_Y;
+            const z = (Math.random() - 0.5) * zSpread;
+            out.push({ x, y, z, tint: tintFn ? tintFn(x, y, i) : (i % 6 === 0 ? 2 : (i % 3 === 0 ? 0 : 1)) });
         }
         return out;
     }
 
-    function buildSpherePoints(count) {
+    // 0: "2027" Monument outline
+    function build2027(count) {
+        return sampleCanvasShape((ctx, cw, ch) => {
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 4.5;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '900 164px "Iowan Old Style", "Palatino Linotype", Georgia, serif';
+            ctx.strokeText('2027', cw / 2, ch / 2 + 6);
+        }, count, 10.6, 0.45);
+    }
+
+    // 1: Tilted 3D Ringed Saturn Planet
+    function buildSaturn(count) {
         const out = [];
         const ga = Math.PI * (3 - Math.sqrt(5));
+        const tilt = 0.42;
+        const ct = Math.cos(tilt), st = Math.sin(tilt);
         for (let i = 0; i < count; i++) {
-            if (i < count * 0.72) {
-                const t = i / (count * 0.72);
+            if (i < count * 0.58) {
+                const t = i / (count * 0.58);
                 const y = 1 - t * 2;
                 const r = Math.sqrt(Math.max(0, 1 - y * y));
                 const ang = ga * i;
-                const rad = 2.85;
+                const rad = 2.15;
                 out.push({
                     x: Math.cos(ang) * r * rad,
-                    y: y * rad + 1.9,
+                    y: y * rad + CENTER_Y,
                     z: Math.sin(ang) * r * rad,
-                    tint: i % 5 === 0 ? 2 : (i % 2 === 0 ? 0 : 1)
+                    tint: i % 4 === 0 ? 0 : 1
                 });
             } else {
-                const ang = Math.random() * Math.PI * 2;
-                const rad = 4.15 + (Math.random() - 0.5) * 0.8;
+                const ang = (i / (count * 0.42)) * Math.PI * 2 * 3;
+                const rad = 3.15 + (i % 3) * 0.55 + (Math.random() - 0.5) * 0.14;
+                const rx = Math.cos(ang) * rad;
+                const rz = Math.sin(ang) * rad;
+                const ry = -rx * st;
+                const tx = rx * ct;
                 out.push({
-                    x: Math.cos(ang) * rad,
-                    y: 1.9 + (Math.random() - 0.5) * 0.25 + Math.sin(ang) * 0.45,
-                    z: Math.sin(ang) * rad,
-                    tint: 3
+                    x: tx,
+                    y: ry + CENTER_Y,
+                    z: rz,
+                    tint: i % 2 === 0 ? 3 : 2
                 });
             }
         }
         return out;
     }
 
-    function buildCrownPoints(count) {
+    // 2: 3D Volumetric Beating Heart
+    function buildHeart(count) {
         const out = [];
         for (let i = 0; i < count; i++) {
-            const u = (i / count) * Math.PI * 2 * 4;
-            const v = (i * 11.3) % (Math.PI * 2);
-            const major = 3.45 + Math.sin(u * 0.75) * 0.55;
-            const minor = 0.58 + Math.cos(u * 1.5) * 0.2;
+            const t = (i / count) * Math.PI * 2;
+            const ringScale = 0.88 + (i % 4 === 0 ? 0.12 : (Math.random() - 0.5) * 0.25);
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+            const scale = 0.185 * ringScale;
+            const depth = (Math.random() - 0.5) * (1.4 - Math.abs(Math.cos(t)) * 0.5);
             out.push({
-                x: (major + minor * Math.cos(v)) * Math.cos(u),
-                y: minor * Math.sin(v) * 1.25 + Math.sin(u * 0.5) * 0.8 + 1.95,
-                z: (major + minor * Math.cos(v)) * Math.sin(u),
-                tint: i % 3 === 0 ? 3 : (i % 2 === 0 ? 0 : 1)
+                x: hx * scale,
+                y: hy * scale + CENTER_Y + 0.15,
+                z: depth,
+                tint: i % 3 === 0 ? 0 : 2
             });
         }
         return out;
     }
 
-    function create(canvas, audioEl) {
+    // 3: Clinking Champagne Glasses + Fizz Bubbles
+    function buildChampagne(count) {
+        return sampleCanvasShape((ctx, cw, ch) => {
+            ctx.strokeStyle = '#fff';
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            function glass(cx, cy, tilt) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(tilt);
+                // Flute bowl
+                ctx.lineWidth = 7;
+                ctx.beginPath();
+                ctx.moveTo(-26, -72);
+                ctx.lineTo(26, -72);
+                ctx.lineTo(20, 4);
+                ctx.quadraticCurveTo(0, 26, -20, 4);
+                ctx.closePath();
+                ctx.stroke();
+                // Champagne fill line
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(-22, -30);
+                ctx.lineTo(22, -30);
+                ctx.stroke();
+                // Stem & base
+                ctx.lineWidth = 6.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 18);
+                ctx.lineTo(0, 96);
+                ctx.moveTo(-28, 96);
+                ctx.lineTo(28, 96);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            glass(cw / 2 - 48, ch / 2 + 12, 0.28);
+            glass(cw / 2 + 48, ch / 2 + 12, -0.28);
+
+            // Clink starburst rays & bubbles
+            ctx.fillStyle = '#fff';
+            ctx.lineWidth = 5;
+            const sx = cw / 2, sy = ch / 2 - 64;
+            for (let k = 0; k < 7; k++) {
+                const a = -Math.PI + (k / 6) * Math.PI;
+                ctx.beginPath();
+                ctx.moveTo(sx + Math.cos(a) * 16, sy + Math.sin(a) * 16);
+                ctx.lineTo(sx + Math.cos(a) * 44, sy + Math.sin(a) * 44);
+                ctx.stroke();
+            }
+            const bubbles = [[0, -118, 6], [-28, -104, 5], [30, -102, 5], [-16, -132, 4], [18, -130, 4]];
+            bubbles.forEach(([bx, by, r]) => {
+                ctx.beginPath();
+                ctx.arc(cw / 2 + bx, ch / 2 + by + 20, r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }, count, 9.0, 0.55, (x, y) => (y > CENTER_Y + 0.7 ? 0 : (x < 0 ? 1 : 2)));
+    }
+
+    // 4: Crisp Royal 5-Point Crown with Jewels
+    function buildCrown(count) {
+        return sampleCanvasShape((ctx, cw, ch) => {
+            const cx = cw / 2, cy = ch / 2 + 12;
+            ctx.strokeStyle = '#fff';
+            ctx.fillStyle = '#fff';
+            ctx.lineWidth = 8.5;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 135, cy + 56);
+            ctx.lineTo(cx - 152, cy - 38);
+            ctx.lineTo(cx - 72, cy + 6);
+            ctx.lineTo(cx, cy - 92);
+            ctx.lineTo(cx + 72, cy + 6);
+            ctx.lineTo(cx + 152, cy - 38);
+            ctx.lineTo(cx + 135, cy + 56);
+            ctx.closePath();
+            ctx.stroke();
+
+            // Base band
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(cx - 135, cy + 84);
+            ctx.lineTo(cx + 135, cy + 84);
+            ctx.moveTo(cx - 135, cy + 56);
+            ctx.lineTo(cx - 135, cy + 84);
+            ctx.moveTo(cx + 135, cy + 56);
+            ctx.lineTo(cx + 135, cy + 84);
+            ctx.stroke();
+
+            // Jewel orbs on tips & center
+            [
+                [cx - 152, cy - 52, 13],
+                [cx, cy - 108, 17],
+                [cx + 152, cy - 52, 13],
+                [cx - 60, cy + 70, 9],
+                [cx, cy + 70, 11],
+                [cx + 60, cy + 70, 9]
+            ].forEach(([jx, jy, r]) => {
+                ctx.beginPath();
+                ctx.arc(jx, jy, r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }, count, 9.2, 0.55, (x, y) => (y > CENTER_Y + 1.2 || y < CENTER_Y - 1.2 ? 2 : 1));
+    }
+
+    // 5: Giant 3D Five-Point Star with inner rays
+    function buildStar(count) {
+        const out = [];
+        const outerR = 3.25;
+        const innerR = 1.32;
+        const verts = [];
+        for (let i = 0; i < 10; i++) {
+            const ang = (i * Math.PI) / 5 + Math.PI / 2;
+            const r = i % 2 === 0 ? outerR : innerR;
+            verts.push([Math.cos(ang) * r, Math.sin(ang) * r]);
+        }
+        for (let i = 0; i < count; i++) {
+            const edge = i % 10;
+            const a = verts[edge];
+            const b = verts[(edge + 1) % 10];
+            const t = Math.random();
+            if (i % 5 === 0) {
+                // Radial spokes to 3D apex center
+                const s = Math.random();
+                out.push({
+                    x: a[0] * s,
+                    y: a[1] * s + CENTER_Y,
+                    z: (1 - s) * (i % 10 === 0 ? 1.15 : -1.15),
+                    tint: 0
+                });
+            } else {
+                out.push({
+                    x: a[0] + (b[0] - a[0]) * t,
+                    y: a[1] + (b[1] - a[1]) * t + CENTER_Y,
+                    z: (Math.random() - 0.5) * 0.35,
+                    tint: edge % 2 === 0 ? 1 : 3
+                });
+            }
+        }
+        return out;
+    }
+
+    // 6: Space Rocket Taking Off Into 2027
+    function buildRocket(count) {
+        return sampleCanvasShape((ctx, cw, ch) => {
+            const cx = cw / 2, cy = ch / 2;
+            ctx.strokeStyle = '#fff';
+            ctx.fillStyle = '#fff';
+            ctx.lineWidth = 7.5;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            // Fuselage
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - 128);
+            ctx.quadraticCurveTo(cx + 52, cy - 58, cx + 44, cy + 46);
+            ctx.lineTo(cx - 44, cy + 46);
+            ctx.quadraticCurveTo(cx - 52, cy - 58, cx, cy - 128);
+            ctx.stroke();
+            // Porthole window
+            ctx.beginPath();
+            ctx.arc(cx, cy - 36, 20, 0, Math.PI * 2);
+            ctx.stroke();
+            // Left & right fins
+            ctx.beginPath();
+            ctx.moveTo(cx - 44, cy - 4);
+            ctx.lineTo(cx - 88, cy + 56);
+            ctx.lineTo(cx - 44, cy + 46);
+            ctx.moveTo(cx + 44, cy - 4);
+            ctx.lineTo(cx + 88, cy + 56);
+            ctx.lineTo(cx + 44, cy + 46);
+            ctx.stroke();
+            // Exhaust flame plume
+            ctx.beginPath();
+            ctx.moveTo(cx - 28, cy + 56);
+            ctx.quadraticCurveTo(cx, cy + 148, cx + 28, cy + 56);
+            ctx.closePath();
+            ctx.fill();
+        }, count, 9.0, 0.55, (x, y) => (y < CENTER_Y - 1.1 ? 2 : (Math.abs(x) < 0.6 && y > CENTER_Y + 0.1 ? 3 : 0)));
+    }
+
+    // 7: Graceful Symmetrical Butterfly
+    function buildButterfly(count) {
+        const out = [];
+        for (let i = 0; i < count; i++) {
+            const t = (i / count) * Math.PI * 2 * 3;
+            const r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) - Math.pow(Math.sin(t / 12), 5);
+            const scale = 0.92;
+            const bx = Math.sin(t) * r * scale;
+            const by = Math.cos(t) * r * scale + CENTER_Y + 0.25;
+            out.push({
+                x: bx,
+                y: by,
+                z: Math.abs(bx) * 0.28 + (Math.random() - 0.5) * 0.2,
+                tint: Math.abs(bx) > 2.0 ? 3 : (i % 3 === 0 ? 2 : 1)
+            });
+        }
+        return out;
+    }
+
+    // 8: Crisp Meridian Earth Globe (lat/lon wireframe)
+    function buildGlobe(count) {
+        const out = [];
+        const R = 2.65;
+        const half = Math.floor(count * 0.5);
+        // Latitude rings
+        const latRings = 7;
+        for (let i = 0; i < half; i++) {
+            const ri = i % latRings;
+            const lat = ((ri + 1) / (latRings + 1) - 0.5) * Math.PI * 0.88;
+            const lon = (i / half) * Math.PI * 2 * latRings;
+            const rr = Math.cos(lat) * R;
+            out.push({
+                x: Math.cos(lon) * rr,
+                y: Math.sin(lat) * R + CENTER_Y,
+                z: Math.sin(lon) * rr,
+                tint: ri === 3 ? 1 : 3
+            });
+        }
+        // Longitude meridians
+        const lonLines = 8;
+        for (let i = half; i < count; i++) {
+            const li = i % lonLines;
+            const lon = (li / lonLines) * Math.PI;
+            const ang = ((i - half) / (count - half)) * Math.PI * 2 * lonLines;
+            const rr = Math.cos(ang) * R;
+            out.push({
+                x: Math.cos(lon) * rr,
+                y: Math.sin(ang) * R + CENTER_Y,
+                z: Math.sin(lon) * rr,
+                tint: i % 4 === 0 ? 0 : 1
+            });
+        }
+        return out;
+    }
+
+    function create(canvas, audioEl, onFormationChange) {
         const ctx = canvas.getContext('2d');
         const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || window.innerWidth < 768;
 
         const sprites = [
-            makeSparkSprite(255, 250, 224, 32), // Warm Ivory
-            makeSparkSprite(251, 191, 36, 32),  // Rich 24K Gold
-            makeSparkSprite(251, 113, 133, 32), // Ruby Rose
-            makeSparkSprite(103, 232, 249, 32)  // Starlight Cyan
+            makeSparkSprite(255, 250, 224, 32), // 0: Warm Ivory
+            makeSparkSprite(251, 191, 36, 32),  // 1: 24K Gold
+            makeSparkSprite(251, 113, 133, 32), // 2: Festive Ruby Rose
+            makeSparkSprite(103, 232, 249, 32)  // 3: Starlight Cyan
         ];
 
-        const count = reducedMotion ? 320 : (isMobile ? 480 : 680);
+        const count = reducedMotion ? 380 : (isMobile ? 580 : 820);
         const formations = [
-            build2027Points(count),
-            buildSpherePoints(count),
-            buildCrownPoints(count)
+            build2027(count),
+            buildSaturn(count),
+            buildHeart(count),
+            buildChampagne(count),
+            buildCrown(count),
+            buildStar(count),
+            buildRocket(count),
+            buildButterfly(count),
+            buildGlobe(count)
         ];
 
         const particles = formations[0].map((p) => ({
@@ -158,7 +424,6 @@ window.NY2027_BEATS3D = (function () {
             });
         }
 
-        // Delicate rising golden firefly embers (crisp & tiny, zero blurry smudge blobs!)
         const embers = [];
         for (let i = 0; i < (isMobile ? 22 : 36); i++) {
             embers.push({
@@ -174,9 +439,9 @@ window.NY2027_BEATS3D = (function () {
         const sparks = [];
         const rockets = [];
         const shockwaves = [];
-        const MAX_SPARKS = isMobile ? 650 : 1000;
+        const MAX_SPARKS = isMobile ? 700 : 1050;
 
-        // Safe Web Audio FFT analyzer (ONLY attached inside user gesture on http/https!)
+        // Safe Web Audio FFT analyzer (never hijacks <audio> on file:/// or outside click gesture)
         let audioCtx = null;
         let analyser = null;
         let sourceNode = null;
@@ -195,6 +460,7 @@ window.NY2027_BEATS3D = (function () {
         let active = false;
         let paused = false;
         let formationIdx = 0;
+        let cycleTimer = 14.0;
         let width = 0, height = 0;
         let time = 0;
         let autoFireTimer = 0.25;
@@ -214,30 +480,19 @@ window.NY2027_BEATS3D = (function () {
         resize();
         window.addEventListener('resize', resize);
 
-        /**
-         * MUST be called inside a real user gesture (Welcome Gate button click).
-         * Skips createMediaElementSource on file:// protocol so local preview NEVER goes silent!
-         */
         function unlockAudioFromGesture() {
             if (audioHooked) {
-                if (audioCtx && audioCtx.state === 'suspended') {
-                    audioCtx.resume().catch(() => {});
-                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
                 return;
             }
-            // On file:// protocol, createMediaElementSource outputs silence due to opaque origin CORS!
             const proto = window.location.protocol;
             if (proto !== 'http:' && proto !== 'https:') return;
             if (!audioEl) return;
-
             try {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return;
                 audioCtx = new AC();
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume().catch(() => {});
-                }
-                // Only hijack <audio> when AudioContext is healthy and will play immediately
+                if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
                 analyser = audioCtx.createAnalyser();
                 analyser.fftSize = 256;
                 analyser.smoothingTimeConstant = 0.78;
@@ -252,9 +507,7 @@ window.NY2027_BEATS3D = (function () {
         }
 
         function resumeAudioContext() {
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume().catch(() => {});
-            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         }
 
         function onOrientation(e) {
@@ -286,26 +539,26 @@ window.NY2027_BEATS3D = (function () {
             const rx = x * cyaw - z * syaw;
             let rz = x * syaw + z * cyaw;
             const cp = Math.cos(pitch), sp = Math.sin(pitch);
-            const ry = (y - 1.5) * cp - rz * sp + 1.5;
-            rz = (y - 1.5) * sp + rz * cp;
+            const ry = (y - CENTER_Y) * cp - rz * sp + CENTER_Y;
+            rz = (y - CENTER_Y) * sp + rz * cp;
 
             const dz = camZ - rz;
             if (dz < 0.8) return null;
             const s = focal / dz;
-            return { sx: cx + rx * s, sy: cy - (ry - 1.3) * s, s, dz };
+            return { sx: cx + rx * s, sy: cy - (ry - 1.55) * s, s, dz };
         }
 
         function spawnBurst3D(x, y, z, type, power = 1.0) {
             const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
             const types = ['chrysanthemum', 'willow', 'saturn', 'peony', 'heart'];
             const kind = type || types[Math.floor(Math.random() * types.length)];
-            const n = Math.round((isMobile ? 68 : 96) * (reducedMotion ? 0.6 : 1.0));
+            const n = Math.round((isMobile ? 64 : 96) * (reducedMotion ? 0.6 : 1.0));
 
-            flashAlpha = Math.min(0.5, Math.max(flashAlpha, 0.34 * power));
+            flashAlpha = Math.min(0.46, Math.max(flashAlpha, 0.3 * power));
             flashColor = hexToRgb(pal[1]);
 
             for (let i = 0; i < n; i++) {
-                let vx, vy, vz, life = 1.55 + Math.random() * 0.5, grav = 2.6, drag = 0.962;
+                let vx, vy, vz, life = 1.65 + Math.random() * 0.55, grav = 2.6, drag = 0.962;
                 let col = pal[i % pal.length];
                 if (kind === 'heart') {
                     const t = (i / n) * Math.PI * 2;
@@ -314,25 +567,25 @@ window.NY2027_BEATS3D = (function () {
                     const sp = 0.25 * power;
                     vx = hx * sp; vy = hy * sp; vz = (Math.random() - 0.5) * 0.5;
                     col = i % 3 === 0 ? '#fff1f2' : '#fb7185';
-                    life = 1.85; grav = 1.85;
+                    life = 1.9; grav = 1.85;
                 } else if (kind === 'saturn' && i < n * 0.45) {
                     const a = (i / (n * 0.45)) * Math.PI * 2;
-                    const sp = (6.0 + Math.random() * 0.6) * power;
+                    const sp = (6.2 + Math.random() * 0.6) * power;
                     vx = Math.cos(a) * sp; vy = Math.sin(a) * 0.62 * sp; vz = Math.sin(a) * sp * 0.7;
                     col = pal[1];
                 } else if (kind === 'willow') {
                     const u = Math.acos(2 * Math.random() - 1);
                     const v = Math.random() * Math.PI * 2;
-                    const sp = (2.8 + Math.random() * 3.8) * power;
+                    const sp = (3.2 + Math.random() * 4.2) * power;
                     vx = Math.sin(u) * Math.cos(v) * sp;
                     vy = Math.cos(u) * sp + 0.9;
                     vz = Math.sin(u) * Math.sin(v) * sp;
-                    col = i % 3 === 0 ? '#fffdf0' : '#fbbf24';
-                    life = 2.1 + Math.random() * 0.5; grav = 2.95; drag = 0.948;
+                    col = i % 3 === 0 ? '#fde68a' : '#fbbf24';
+                    life = 2.2 + Math.random() * 0.5; grav = 3.0; drag = 0.95;
                 } else {
                     const u = Math.acos(2 * Math.random() - 1);
                     const v = Math.random() * Math.PI * 2;
-                    const sp = ((kind === 'peony' && i < n * 0.4) ? 2.6 : (4.8 + Math.random() * 2.1)) * power;
+                    const sp = ((kind === 'peony' && i < n * 0.4) ? 2.9 : (5.4 + Math.random() * 2.2)) * power;
                     vx = Math.sin(u) * Math.cos(v) * sp;
                     vy = Math.cos(u) * sp;
                     vz = Math.sin(u) * Math.sin(v) * sp;
@@ -345,26 +598,26 @@ window.NY2027_BEATS3D = (function () {
         function launchRocket3D(tx, ty, tz, type, power = 1.0) {
             const pal = PALETTES[Math.floor(Math.random() * PALETTES.length)];
             rockets.push({
-                x: tx * 0.78, y: -2.4, z: tz,
-                tx, ty, tz, t: 0, dur: 0.52 + Math.random() * 0.22,
+                x: tx * 0.8, y: -2.4, z: tz,
+                tx, ty, tz, t: 0, dur: 0.5 + Math.random() * 0.22,
                 type, power, col: pal[1]
             });
         }
 
         function launchSalvo() {
-            const span = width < 640 ? 4.8 : 7.8;
+            const span = width < 640 ? 5.2 : 8.5;
             const fan = [
-                [-span, 5.4, -5.0, 'willow', 1.12],
-                [-span * 0.48, 6.7, -4.5, 'saturn', 1.15],
-                [0.0, 7.2, -4.0, 'chrysanthemum', 1.2],
-                [span * 0.48, 6.7, -4.5, 'peony', 1.15],
-                [span, 5.4, -5.0, 'willow', 1.12]
+                [-span, 5.4, -5.0, 'willow', 1.15],
+                [-span * 0.5, 6.8, -4.5, 'saturn', 1.18],
+                [0.0, 7.3, -4.0, 'chrysanthemum', 1.22],
+                [span * 0.5, 6.8, -4.5, 'peony', 1.18],
+                [span, 5.4, -5.0, 'willow', 1.15]
             ];
             fan.forEach((f, idx) => {
                 rockets.push({
                     x: f[0] * 0.72, y: -2.6, z: f[2],
                     tx: f[0], ty: f[1], tz: f[2],
-                    t: -idx * 0.09, dur: 0.56,
+                    t: -idx * 0.085, dur: 0.54,
                     type: f[3], power: f[4], col: '#fde68a'
                 });
             });
@@ -374,9 +627,9 @@ window.NY2027_BEATS3D = (function () {
         function burstAtScreen(sx, sy) {
             const nx = (sx / Math.max(1, width)) * 2 - 1;
             const ny = 1 - (sy / Math.max(1, height)) * 2;
-            const tx = nx * (width < 640 ? 5.6 : 9.2);
-            const ty = Math.max(0.2, Math.min(7.8, ny * 5.0 + 2.5));
-            spawnBurst3D(tx, ty, -3.5 - Math.random() * 2.0, Math.random() < 0.25 ? 'heart' : undefined, 1.08);
+            const tx = nx * (width < 640 ? 5.6 : 9.4);
+            const ty = Math.max(0.6, Math.min(7.8, ny * 4.8 + 2.8));
+            spawnBurst3D(tx, ty, -3.5 - Math.random() * 2.0, Math.random() < 0.25 ? 'heart' : undefined, 1.1);
             shockwaves.push({ r: 0.9, life: 0.85, col: '#fbbf24' });
         }
 
@@ -384,7 +637,7 @@ window.NY2027_BEATS3D = (function () {
             const nx = (sx / Math.max(1, width)) * 2 - 1;
             const ny = 1 - (sy / Math.max(1, height)) * 2;
             const x = nx * (width < 640 ? 5.2 : 8.8);
-            const y = ny * 4.8 + 1.8;
+            const y = ny * 4.8 + 2.2;
             for (let k = 0; k < 3; k++) {
                 sparks.push({
                     x, y, z: -2.5, px: x, py: y, pz: -2.5,
@@ -417,7 +670,6 @@ window.NY2027_BEATS3D = (function () {
             }
 
             if (!usedLive) {
-                // Smooth 122 BPM celebratory clock locked to audio.currentTime when playing!
                 const tRef = (audioEl && !audioEl.paused && audioEl.currentTime > 0) ? audioEl.currentTime : time;
                 const beatPos = (tRef * (122 / 60)) % 1;
                 const kick = Math.pow(Math.max(0, 1 - beatPos * 2.8), 2.1);
@@ -433,11 +685,11 @@ window.NY2027_BEATS3D = (function () {
                 beatPulse = 1.0;
                 beatCooldown = 0.42;
                 if (active && !paused) {
-                    shockwaves.push({ r: 1.5, life: 0.85, col: Math.random() < 0.35 ? '#fb7185' : '#fde68a' });
+                    shockwaves.push({ r: 1.4, life: 0.85, col: Math.random() < 0.35 ? '#fb7185' : '#fde68a' });
                     if (Math.random() < 0.72) {
                         launchRocket3D(
-                            (Math.random() - 0.5) * (width < 640 ? 9.2 : 15),
-                            4.5 + Math.random() * 3.5,
+                            (Math.random() - 0.5) * (width < 640 ? 9.4 : 16),
+                            5.0 + Math.random() * 3.2,
                             -4.5 - Math.random() * 4.5,
                             undefined,
                             0.95 + bassEnergy * 0.35
@@ -448,10 +700,15 @@ window.NY2027_BEATS3D = (function () {
             beatPulse *= Math.pow(0.06, dt);
         }
 
-        function setFormation(idx) {
-            formationIdx = ((idx % formations.length) + formations.length) % formations.length;
-            shockwaves.push({ r: 1.1, life: 1.0, col: formationIdx === 1 ? '#67e8f9' : '#fde68a' });
-            return formationIdx;
+        function advanceFormation() {
+            formationIdx = (formationIdx + 1) % FORMATION_COUNT;
+            cycleTimer = 14.0;
+            shockwaves.push({ r: 1.1, life: 1.0, col: formationIdx % 2 === 0 ? '#fde68a' : '#67e8f9' });
+            // Launch celebratory pair when revealing a new sculpture!
+            const side = width < 640 ? 4.4 : 7.6;
+            launchRocket3D(-side, 5.8, -5.0, 'willow', 1.1);
+            launchRocket3D(side, 5.8, -5.0, 'peony', 1.1);
+            if (typeof onFormationChange === 'function') onFormationChange(formationIdx);
         }
 
         function render(dt) {
@@ -459,9 +716,13 @@ window.NY2027_BEATS3D = (function () {
             if (!paused) {
                 time += dt;
                 updateAudioMetrics(dt);
+                cycleTimer -= dt;
+                if (cycleTimer <= 0) {
+                    advanceFormation();
+                }
             }
 
-            // 1. Rich Festive Midnight-Sapphire -> Warm Ruby-Amber Horizon Backdrop
+            // 1. Rich Festive Midnight-Sapphire -> Warm Ruby-Gold Horizon
             const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
             bgGrad.addColorStop(0.0, '#070a1c');
             bgGrad.addColorStop(0.42, '#161130');
@@ -472,9 +733,9 @@ window.NY2027_BEATS3D = (function () {
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, width, height);
 
-            const horizonY = height * 0.71;
-            const pulseGlow = 0.24 + bassEnergy * 0.26 + flashAlpha * 0.48;
-            const hGlow = ctx.createRadialGradient(width * 0.5, horizonY, 20, width * 0.5, horizonY, width * 0.76);
+            const horizonY = height * 0.72;
+            const pulseGlow = 0.24 + bassEnergy * 0.26 + flashAlpha * 0.45;
+            const hGlow = ctx.createRadialGradient(width * 0.5, horizonY, 20, width * 0.5, horizonY, width * 0.78);
             hGlow.addColorStop(0, `rgba(${flashColor[0]},${flashColor[1]},${flashColor[2]},${pulseGlow})`);
             hGlow.addColorStop(0.45, `rgba(245,158,11,${0.12 + midEnergy * 0.14})`);
             hGlow.addColorStop(1, 'rgba(20,10,30,0)');
@@ -494,31 +755,32 @@ window.NY2027_BEATS3D = (function () {
             }
             ctx.globalAlpha = 1;
 
-            // Camera framing (auto-fits full "2027" width cleanly on narrow phones!)
             const aspect = width / Math.max(1, height);
-            const camZ = aspect < 0.7 ? (15.5 + (0.7 - aspect) * 28) : 13.6;
+            const camZ = aspect < 0.7 ? (15.8 + (0.7 - aspect) * 28) : 13.8;
             const focal = Math.min(width, height) * (aspect < 0.7 ? 1.55 : 1.05);
             const cx = width * 0.5;
             const cy = height * 0.46;
 
             curTilt.x += (targetTilt.x - curTilt.x) * Math.min(1, dt * 3.5);
             curTilt.y += (targetTilt.y - curTilt.y) * Math.min(1, dt * 3.5);
-            const yaw = curTilt.x * 0.26 + Math.sin(time * 0.4) * (formationIdx === 0 ? 0.08 : 0.42);
-            const pitch = -curTilt.y * 0.15 + 0.03;
+            const autoSpin = (formationIdx === 1 || formationIdx === 5 || formationIdx === 8)
+                ? time * 0.42
+                : Math.sin(time * 0.55) * 0.22;
+            const yaw = curTilt.x * 0.26 + autoSpin;
+            const pitch = -curTilt.y * 0.14 + 0.04;
 
-            // 3. Delicate rising golden firefly embers (clean, never muddy!)
+            // 3. Delicate rising golden firefly embers
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
             for (let i = 0; i < embers.length; i++) {
                 const e = embers[i];
                 if (!paused) {
-                    e.y -= e.vy * dt * (1 + bassEnergy * 0.5);
+                    e.y -= e.vy * dt * (1 + bassEnergy * 0.45);
                     if (e.y < -0.05) { e.y = 0.95; e.x = Math.random(); }
                 }
                 const ex = e.x * width + Math.sin(time * 1.4 + e.ph) * 14;
                 const ey = e.y * height;
-                const a = 0.35 + 0.45 * Math.abs(Math.sin(time * 2.5 + e.ph));
-                ctx.globalAlpha = a;
+                ctx.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(time * 2.5 + e.ph));
                 ctx.fillStyle = e.tint;
                 ctx.beginPath();
                 ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
@@ -527,15 +789,15 @@ window.NY2027_BEATS3D = (function () {
             ctx.globalAlpha = 1;
             ctx.restore();
 
-            // 4. Auto fireworks & Streaking Comet Tails (MUCH sharper & more realistic than plain dots!)
+            // 4. Auto fireworks & Streaking Comet Tails
             if (!paused) {
                 autoFireTimer -= dt;
                 if (autoFireTimer <= 0) {
-                    const bursts = Math.random() < 0.32 ? 2 : 1;
+                    const bursts = Math.random() < 0.35 ? 2 : 1;
                     for (let k = 0; k < bursts; k++) {
                         launchRocket3D(
-                            (Math.random() - 0.5) * (width < 640 ? 9.5 : 16),
-                            4.5 + Math.random() * 3.8,
+                            (Math.random() - 0.5) * (width < 640 ? 9.5 : 16.5),
+                            4.9 + Math.random() * 3.6,
                             -4.5 - Math.random() * 4.5,
                             undefined,
                             0.95 + Math.random() * 0.3
@@ -551,12 +813,12 @@ window.NY2027_BEATS3D = (function () {
                     const p = Math.min(1, r.t / r.dur);
                     const ease = 1 - Math.pow(1 - p, 2.2);
                     const rx = r.x + (r.tx - r.x) * p;
-                    const ry = -2.6 + (r.ty + 2.6) * ease;
+                    const ry = -2.4 + (r.ty + 2.4) * ease;
                     sparks.push({
                         x: rx, y: ry, z: r.z,
-                        px: rx - (r.tx - r.x) * 0.03, py: ry - 0.38, pz: r.z,
+                        px: rx - (r.tx - r.x) * 0.03, py: ry - 0.42, pz: r.z,
                         vx: 0, vy: -0.4, vz: 0,
-                        life: 0.32, maxLife: 0.32, grav: 0.3, drag: 0.94, col: '#fff7d6'
+                        life: 0.3, maxLife: 0.3, grav: 0.3, drag: 0.94, col: '#fde68a'
                     });
                     if (p >= 1) {
                         spawnBurst3D(r.tx, r.ty, r.tz, r.type, r.power);
@@ -596,13 +858,6 @@ window.NY2027_BEATS3D = (function () {
                 ctx.lineTo(p2.sx, p2.sy);
                 ctx.stroke();
 
-                // Bright tip glint
-                ctx.fillStyle = '#fffdf5';
-                ctx.beginPath();
-                ctx.arc(p2.sx, p2.sy, Math.max(0.9, ctx.lineWidth * 0.55), 0, Math.PI * 2);
-                ctx.fill();
-
-                // Subtle shimmering reflection streak on water
                 const reflY = horizonY + Math.max(6, (horizonY - p2.sy) * 0.34);
                 if (reflY < height && p2.sy < horizonY) {
                     ctx.globalAlpha = alpha * 0.2;
@@ -613,7 +868,7 @@ window.NY2027_BEATS3D = (function () {
             ctx.globalAlpha = 1;
             ctx.restore();
 
-            // 5. Shimmering Equalizer Bars Cleanly Along the HORIZON (NEVER cutting across "2027"!)
+            // 5. Panoramic Horizon Equalizer Bars
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
             const bars = isMobile ? 36 : 56;
@@ -625,34 +880,31 @@ window.NY2027_BEATS3D = (function () {
                 const bin = (freqData && audioCtx && audioCtx.state === 'running')
                     ? (freqData[Math.floor((b / bars) * 68)] / 255)
                     : (0.18 + 0.55 * Math.abs(Math.sin(time * 4.8 + b * 0.42)) * (0.5 + bassEnergy * 0.8));
-                const barH = (6 + bin * (isMobile ? 48 : 68) + beatPulse * 14) * (0.4 + 0.6 * distCenter);
+                const barH = (6 + bin * (isMobile ? 42 : 58) + beatPulse * 12) * (0.4 + 0.6 * distCenter);
                 const bx = startX + b * stepX + stepX * 0.5;
-                const g = ctx.createLinearGradient(0, horizonY - barH, 0, horizonY + barH * 0.48);
-                g.addColorStop(0, b % 5 === 0 ? 'rgba(251, 113, 133, 0.88)' : 'rgba(255, 248, 210, 0.9)');
-                g.addColorStop(0.65, 'rgba(245, 179, 44, 0.72)');
+                const g = ctx.createLinearGradient(0, horizonY - barH, 0, horizonY + barH * 0.42);
+                g.addColorStop(0, b % 5 === 0 ? 'rgba(251, 113, 133, 0.85)' : 'rgba(255, 248, 210, 0.88)');
+                g.addColorStop(0.65, 'rgba(245, 179, 44, 0.7)');
                 g.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
                 ctx.fillStyle = g;
                 const bw = Math.max(2.2, stepX * 0.44);
-                ctx.fillRect(bx - bw * 0.5, horizonY - barH, bw, barH * 1.48);
+                ctx.fillRect(bx - bw * 0.5, horizonY - barH, bw, barH * 1.42);
             }
             ctx.restore();
 
-            // 6. Sculptural Metallic Gold "2027" Core (crisp, luxury, NEVER fuzzy blobs!)
-            const scaleBeat = 1.0 + beatPulse * 0.09 + bassEnergy * 0.04;
+            // 6. Sculptural 24K Metallic Gold "2027" Core on Formation 0
+            const scaleBeat = 1.0 + beatPulse * (formationIdx === 2 ? 0.14 : 0.085) + bassEnergy * 0.04;
             if (formationIdx === 0) {
-                const centerProj = project(0, 1.9, 0, focal, cx, cy, camZ, yaw, pitch);
+                const centerProj = project(0, CENTER_Y, 0, focal, cx, cy, camZ, yaw, pitch);
                 if (centerProj) {
-                    const fontSize = Math.round(Math.max(58, Math.min(200, centerProj.s * 3.15 * scaleBeat)));
+                    const fontSize = Math.round(Math.max(58, Math.min(200, centerProj.s * 3.12 * scaleBeat)));
                     ctx.save();
                     ctx.translate(centerProj.sx, centerProj.sy);
                     ctx.font = `900 ${fontSize}px "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif`;
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-
-                    // Warm golden halo glow
                     ctx.shadowColor = `rgba(245, 158, 11, ${(0.55 + beatPulse * 0.4).toFixed(2)})`;
                     ctx.shadowBlur = 24 + beatPulse * 18;
-
                     const goldGrad = ctx.createLinearGradient(0, -fontSize * 0.5, 0, fontSize * 0.5);
                     goldGrad.addColorStop(0.0, '#fffdf0');
                     goldGrad.addColorStop(0.32, '#fde68a');
@@ -661,8 +913,6 @@ window.NY2027_BEATS3D = (function () {
                     goldGrad.addColorStop(1.0, '#b47412');
                     ctx.fillStyle = goldGrad;
                     ctx.fillText('2027', 0, 0);
-
-                    // Crisp ivory rim highlight
                     ctx.shadowBlur = 0;
                     ctx.lineWidth = Math.max(1.2, fontSize * 0.015);
                     ctx.strokeStyle = 'rgba(255, 252, 232, 0.72)';
@@ -671,9 +921,13 @@ window.NY2027_BEATS3D = (function () {
                 }
             }
 
-            // 7. Delicate Rim Sparkle Particles (morphing between "2027" outline, Globe, and Crown!)
+            // 7. Auto-Morphing Iconic 3D Drone Swarm (9 Concrete Sculptures!)
             const target = formations[formationIdx];
-            const lerp = 1 - Math.exp(-4.4 * dt);
+            const lerp = 1 - Math.exp(-3.6 * dt);
+            const isButterfly = formationIdx === 7;
+            const isRocket = formationIdx === 6;
+            const wingFlap = isButterfly ? (0.45 + 0.55 * Math.abs(Math.sin(time * 4.2))) : 1.0;
+
             ctx.save();
             ctx.globalCompositeOperation = 'lighter';
             for (let i = 0; i < particles.length; i++) {
@@ -683,24 +937,30 @@ window.NY2027_BEATS3D = (function () {
                     pt.x += (tg.x - pt.x) * lerp;
                     pt.y += (tg.y - pt.y) * lerp;
                     pt.z += (tg.z - pt.z) * lerp;
+                    pt.tint = tg.tint;
                 }
-                const px = pt.x * scaleBeat;
-                const py = 1.9 + (pt.y - 1.9) * scaleBeat + Math.sin(time * 2.6 + pt.phase) * (0.03 + midEnergy * 0.08);
+                let px = pt.x * scaleBeat;
+                if (isButterfly) px *= wingFlap;
+                let py = CENTER_Y + (pt.y - CENTER_Y) * scaleBeat + Math.sin(time * 2.6 + pt.phase) * (0.03 + midEnergy * 0.06);
+                if (isRocket && pt.y < CENTER_Y - 1.1) {
+                    // Flicker exhaust plume dynamically!
+                    py -= Math.abs(Math.sin(time * 22 + pt.phase)) * 0.35;
+                }
                 const pz = pt.z * scaleBeat;
                 const pr = project(px, py, pz, focal, cx, cy, camZ, yaw, pitch);
                 if (!pr) continue;
 
-                const tw = 0.5 + 0.5 * Math.sin(time * 5.2 + pt.phase + pt.x);
+                const tw = 0.55 + 0.45 * Math.sin(time * 5.0 + pt.phase + pt.x);
                 const sz = formationIdx === 0
-                    ? Math.max(4, Math.min(13, pr.s * 0.14 * (0.65 + tw * 0.55)))
-                    : Math.max(6, Math.min(20, pr.s * 0.22 * (0.75 + beatPulse * 0.35)));
-                ctx.globalAlpha = formationIdx === 0 ? (0.42 + tw * 0.5) : (0.72 + tw * 0.28);
+                    ? Math.max(4, Math.min(12, pr.s * 0.13 * (0.65 + tw * 0.5)))
+                    : Math.max(5.5, Math.min(16, pr.s * 0.19 * (0.72 + beatPulse * 0.32)));
+                ctx.globalAlpha = formationIdx === 0 ? (0.4 + tw * 0.48) : (0.74 + tw * 0.26);
                 ctx.drawImage(sprites[pt.tint], pr.sx - sz * 0.5, pr.sy - sz * 0.5, sz, sz);
             }
             ctx.globalAlpha = 1;
             ctx.restore();
 
-            // 8. Expanding shockwave rings
+            // 8. Beat-reactive shockwave rings
             for (let i = shockwaves.length - 1; i >= 0; i--) {
                 const sw = shockwaves[i];
                 if (!paused) {
@@ -709,11 +969,11 @@ window.NY2027_BEATS3D = (function () {
                     if (sw.life <= 0) { shockwaves.splice(i, 1); continue; }
                 }
                 ctx.save();
-                ctx.globalAlpha = Math.max(0, sw.life * 0.42);
+                ctx.globalAlpha = Math.max(0, sw.life * 0.38);
                 ctx.strokeStyle = sw.col;
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = 1.6;
                 ctx.beginPath();
-                ctx.ellipse(cx, cy - 12, sw.r * (focal * 0.075), sw.r * (focal * 0.042), 0, 0, Math.PI * 2);
+                ctx.ellipse(cx, cy - 22, sw.r * (focal * 0.075), sw.r * (focal * 0.042), 0, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.restore();
             }
@@ -724,8 +984,11 @@ window.NY2027_BEATS3D = (function () {
             resumeAudioContext,
             start() {
                 active = true;
+                formationIdx = 0;
+                cycleTimer = 14.0;
                 resumeAudioContext();
                 launchSalvo();
+                if (typeof onFormationChange === 'function') onFormationChange(0);
             },
             stop() {
                 active = false;
@@ -734,7 +997,6 @@ window.NY2027_BEATS3D = (function () {
             setPaused(p) {
                 paused = !!p;
             },
-            setFormation,
             launchSalvo,
             burstAtScreen,
             trailAtScreen,
@@ -752,5 +1014,5 @@ window.NY2027_BEATS3D = (function () {
         };
     }
 
-    return { create };
+    return { create, FORMATION_COUNT };
 })();
